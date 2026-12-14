@@ -5151,8 +5151,6 @@ html body main.app #setup,html body main.app #work,html body main.app #done,html
   /* start page: settings in a right-hand column instead of empty margins */
   #setup .setup-card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hn-gut);align-items:start}
   #setup .setup-card>*{grid-column:1 / -1;min-width:0}
-  #setup .setup-card>.og-dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--hn-gut)}
-  #setup .setup-card>.og-dash>.og-stat{justify-content:flex-start;text-align:left}
 }
 /* phones: the card keeps the same 16/24 px margin as everything else */
 @media (max-width:767px){#stage .card{margin-left:0!important;margin-right:0!important}}
@@ -5212,6 +5210,183 @@ h1.title{font-size:var(--ty-xl)!important;line-height:1.2!important}
 /* spacing between explanation blocks: one rhythm */
 #stage .feedback>*+*,#stage #reveal .ans-wrap>*+*{margin-top:20px!important}
 </style>
+
+<style id="hn-head-2026-12-14">
+/* Start page header: left-aligned and compact (temporary fix 14 Dec 2026) */
+#setup p.bism{text-align:left!important;margin:0 0 12px!important;padding:0!important;line-height:1!important;display:block}
+#setup p.bism svg{height:15px!important;width:auto!important;margin:0!important;opacity:.7}
+#setup header#ogMasthead{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;
+  display:grid!important;grid-template-columns:40px minmax(0,1fr);column-gap:12px;row-gap:0;align-items:center;justify-items:start;text-align:left!important;min-height:0!important}
+#setup header#ogMasthead::before,#setup header#ogMasthead::after{display:none!important;content:none!important}
+#setup #ogFlowerSlot{display:contents!important}
+#setup #ogFlowerSlot>svg{grid-column:1;grid-row:1 / span 2;width:40px!important;height:40px!important;margin:0!important;align-self:center}
+#setup header#ogMasthead h1.title{grid-column:2;grid-row:1;margin:0!important;padding:0!important;text-align:left!important;
+  font-size:clamp(1.375rem,2.2vw,1.75rem)!important;line-height:1.15!important;letter-spacing:-.01em!important}
+#setup #ogFlowerSlot .og-fl-meta{grid-column:2;grid-row:2;margin:3px 0 0!important;font-size:.8125rem!important;line-height:1.3!important;justify-content:flex-start!important;opacity:.9}
+#setup p#setLede{text-align:left!important;margin:8px 0 0!important;padding:0!important;font-size:.875rem!important;line-height:1.4!important;color:var(--ink-2)!important}
+#setup .setup-card{margin-top:14px!important;padding-top:0!important}
+/* quiz: the three numbers become small pills in one row */
+#setup .setup-card>.og-dash{display:flex!important;flex-wrap:wrap;gap:8px;margin:0 0 4px!important;padding:0!important;border:0!important;justify-content:flex-start!important;grid-template-columns:none!important}
+#setup .og-dash>.og-stat{display:inline-flex!important;align-items:baseline;gap:6px;padding:5px 12px!important;border:1px solid var(--line-faint)!important;
+  border-radius:99px;flex:0 0 auto!important;width:auto!important;min-width:0!important;background:var(--surface,#fff);font-size:.8125rem!important;text-align:left!important}
+#setup .og-dash>.og-stat b{font-size:.9375rem!important;font-variant-numeric:tabular-nums}
+/* oral: today / mastered / due in one compact strip */
+#setup #dailyStrip{margin:0 0 4px!important;padding:0!important;max-width:640px;border:0!important}
+#setup #dailyStrip .daily-meta{display:flex!important;justify-content:flex-start!important;gap:20px;font-size:.8125rem!important}
+#setup #dailyStrip .daily-bars{gap:16px!important;margin-top:4px!important}
+/* session size: a compact segmented control instead of a full-width bar */
+#setup .og-sprint-bar{display:flex!important;align-items:center;gap:12px;flex-wrap:wrap}
+#setup .og-sprint-pills{display:inline-flex!important;width:auto!important;grid-template-columns:none!important}
+#setup .og-sprint-pills .og-sp-btn{flex:0 0 auto!important;min-width:72px;padding-left:16px!important;padding-right:16px!important}
+#setup .og-sprint-lbl{margin:0!important}
+/* compact setup: tighter rhythm, one summary line, toolbars side by side on wide screens */
+#setup p.bism svg{height:18px!important}
+#setup .setup-card.stack>*+*{margin-top:14px!important}
+#setup .setup-card>details>summary,#setup .setup-card>fieldset>details>summary,#setup .setup-card>section>details>summary{padding-top:10px!important;padding-bottom:10px!important;min-height:0!important}
+#setup .og-sprint-bar,#setup .og-sprint-lbl{text-align:left!important;justify-content:flex-start!important}
+#setup .og-sprint-bar{flex-direction:row!important}
+#setup .quick-set legend,#setup .og-sprint-lbl{font-size:.8125rem!important;margin-bottom:6px!important}
+#setup #launchSummary{display:none!important}
+#setup .setup-launch-bar{padding-top:10px!important;padding-bottom:10px!important}
+@media (min-width:1024px){
+  #setup .setup-card>#presetBar{grid-column:1 / 7!important;align-self:center}
+  #setup .setup-card>.og-sprint-bar{grid-column:7 / 13!important;justify-self:end;align-self:center;margin-top:14px!important}
+  #setup .setup-card>.setup-grid-2{grid-column:1 / 8!important}
+  #setup .setup-card>#sessGroup{grid-column:8 / 13!important;margin-top:14px!important}
+  #setup .setup-launch-bar{justify-content:flex-end!important}
+}
+</style>
+
+<style id="hn-menu-2026-12-14">
+/* Option groups as small drop-down menus (temporary fix 14 Dec 2026) */
+.hn-menus{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hn-menu{position:relative;display:inline-block}
+.hn-menu>legend,.hn-menu-host>legend{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+fieldset.hn-menu-host{border:0!important;padding:0!important;margin:0!important;min-width:0;display:inline-block!important;width:auto!important}
+.hn-menu-btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 12px 0 14px;border:1px solid var(--line-faint);border-radius:99px;
+  background:var(--surface,#fff);color:var(--ink);font:600 .875rem/1 var(--font);cursor:pointer;white-space:nowrap}
+.hn-menu-btn:hover{border-color:var(--ink-3)}
+.hn-menu-btn:focus-visible{outline:2px solid var(--accent-text,var(--ink));outline-offset:2px}
+.hn-menu-btn .hn-l{color:var(--ink-3);font-weight:600;font-size:.8125rem}
+.hn-menu-btn .hn-v{color:var(--ink);font-weight:800}
+.hn-menu-btn svg{width:14px;height:14px;transition:transform .15s}
+.hn-menu.is-open .hn-menu-btn svg{transform:rotate(180deg)}
+.hn-menu-pop{display:none;position:absolute;top:calc(100% + 6px);left:0;z-index:60;min-width:220px;max-width:calc(100vw - 32px);padding:6px;
+  background:var(--surface,#fff);border:1px solid var(--line-faint);border-radius:14px;box-shadow:0 12px 32px rgba(31,26,23,.16)}
+.hn-menu.is-right .hn-menu-pop{left:auto;right:0}
+.hn-menu.is-open .hn-menu-pop{display:block}
+.hn-menu-pop>*{display:flex!important;flex-direction:column!important;gap:2px!important;width:100%!important;background:none!important;padding:0!important;border:0!important;box-shadow:none!important;grid-template-columns:none!important}
+.hn-menu-pop label,.hn-menu-pop button{display:flex!important;align-items:baseline;gap:8px;width:100%!important;margin:0!important;padding:10px 12px!important;border:0!important;border-radius:10px!important;
+  background:none!important;box-shadow:none!important;text-align:left!important;justify-content:flex-start!important;font:600 .9375rem/1.2 var(--font)!important;color:var(--ink)!important;cursor:pointer;min-height:0!important}
+.hn-menu-pop label:hover,.hn-menu-pop button:hover{background:var(--sunken,#F1F0EB)!important}
+.hn-menu-pop label:has(input:checked),.hn-menu-pop button.is-on,.hn-menu-pop button[aria-pressed="true"]{background:var(--accent-soft,#ECE6DB)!important;font-weight:800!important}
+.hn-menu-pop label:has(input:checked)::after,.hn-menu-pop button.is-on::after,.hn-menu-pop button[aria-pressed="true"]::after{content:"\2713";margin-left:auto}
+.hn-menu-pop .choice-body{display:flex!important;flex-direction:row!important;gap:8px;align-items:baseline;background:none!important;border:0!important;padding:0!important;box-shadow:none!important}
+html body .hn-menu .hn-menu-pop label,html body .hn-menu .hn-menu-pop button{padding:10px 12px!important;min-height:40px!important;align-items:center!important}
+html body .hn-menu .hn-menu-pop label span,html body .hn-menu .hn-menu-pop label b{border:0!important;box-shadow:none!important;text-decoration:none!important;background:none!important;padding:0!important;font:inherit!important;color:inherit!important}
+html body .hn-menu .hn-menu-pop label span::before,html body .hn-menu .hn-menu-pop label span::after{display:none!important}
+.hn-menu-pop small{color:var(--ink-3);font-weight:500;font-size:.8125rem}
+.hn-menu-pop input[type=radio]{position:absolute;opacity:0;pointer-events:none}
+/* quiz: session size chip sits with the presets */
+#setup .og-sprint-bar.hn-menu-host{margin-top:0!important}
+/* hidden by default: progress bars (the numbers stay), duplicate settings line */
+#setup #dailyStrip .daily-bars{display:none!important}
+#setup .setup-grid-2.hn-menus{display:flex!important;grid-template-columns:none!important}
+#setup #optBox{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px;align-items:center!important;justify-content:flex-start!important}
+#setup #optBox fieldset.hn-menu-host{margin:0!important}
+#setup .setup-card{row-gap:0!important}
+#setup .setup-card>#paperGroup,#setup .setup-card>#topicFold,#setup .setup-card>#topicDash,#setup .setup-card>#optFold,#setup .setup-card>#pickFold{margin-top:0!important}
+#setup .setup-card>#paperGroup{margin-top:16px!important}
+#setup #optBox>.set-grid-2{display:contents!important}
+#setup #optBox>.sg-switches,#setup #optBox>:not(.set-grid-2):not(fieldset){flex:1 1 100%}
+#setup #optBox>.sg-switches{margin-top:8px}
+.hn-menu-pop .choice-body,.hn-menu-pop label>span{background:none!important;box-shadow:none!important;border:0!important;color:inherit!important;padding:0!important;margin:0!important;min-height:0!important}
+.hn-menu-pop label:has(input:checked) .choice-body::after,.hn-menu-pop label:has(input:checked)>span::after{display:none!important}
+</style>
+<script id="hn-menu-js-2026-12-14">
+(function () {
+  var CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+  var menus = [];
+  function txt(el) { return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; }
+  function value(box) {
+    var r = box.querySelector('input:checked');
+    if (r) { var l = r.closest('label'); var b = l && (l.querySelector('b') || l.querySelector('span')); return txt(b || l) || r.value; }
+    return txt(box.querySelector('.is-on,[aria-pressed="true"]'));
+  }
+  function closeAll(except) { menus.forEach(function (m) { if (m !== except) { m.el.classList.remove('is-open'); m.btn.setAttribute('aria-expanded', 'false'); } }); }
+  function make(host, labelText, choices) {
+    if (!host || !choices || host.dataset.hnMenu) return;
+    host.dataset.hnMenu = '1';
+    host.classList.add('hn-menu-host');
+    var el = document.createElement('div'); el.className = 'hn-menu';
+    var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'hn-menu-btn';
+    btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = '<span class="hn-l"></span><span class="hn-v"></span>' + CHEV;
+    btn.querySelector('.hn-l').textContent = labelText;
+    var pop = document.createElement('div'); pop.className = 'hn-menu-pop'; pop.setAttribute('role', 'menu');
+    choices.parentNode.insertBefore(el, choices);
+    el.appendChild(btn); el.appendChild(pop); pop.appendChild(choices);
+    var m = { el: el, btn: btn, box: choices };
+    function upd() { btn.querySelector('.hn-v').textContent = value(choices); }
+    m.upd = upd; menus.push(m); upd();
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation(); var open = !el.classList.contains('is-open'); closeAll(m);
+      if (open) { upd(); var r = el.getBoundingClientRect(); el.classList.toggle('is-right', r.left > window.innerWidth / 2); }
+      el.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    choices.addEventListener('change', function () { setTimeout(function () { upd(); closeAll(); }, 0); });
+    choices.addEventListener('click', function (e) { if (e.target.closest('button,label')) setTimeout(function () { upd(); closeAll(); btn.focus(); }, 30); });
+  }
+  function run() {
+    var setup = document.getElementById('setup'); if (!setup) return;
+    /* oral: study mode, countdown and session size in one row of menus */
+    var g2 = setup.querySelector('.setup-grid-2'), sess = document.getElementById('sessGroup');
+    if (g2 && sess && sess.parentNode !== g2) g2.appendChild(sess);
+    if (g2) g2.classList.add('hn-menus');
+    ['modeQuickGroup', 'timerQuickGroup', 'sessGroup'].forEach(function (id) {
+      var f = document.getElementById(id); if (!f) return;
+      var lab = txt(f.querySelector('legend')).replace('Speaking countdown', 'Countdown');
+      make(f, lab, f.querySelector('.mode-seg,.choices'));
+    });
+    /* quiz: session size */
+    var sp = setup.querySelector('.og-sprint-bar');
+    if (sp) { var sl = sp.querySelector('.og-sprint-lbl'); if (sl) sl.style.display = 'none'; make(sp, 'Session', sp.querySelector('.og-sprint-pills')); }
+    /* both: every choice group inside Study Settings */
+    setup.querySelectorAll('#optBox fieldset.group.sg').forEach(function (f) { make(f, txt(f.querySelector('legend')), f.querySelector('.seg')); });
+    /* long lists stay folded until opened */
+    ['srcFold', 'topicFold', 'topicDashFold', 'optFold'].forEach(function (id) { var d = document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = false; });
+    document.addEventListener('click', function () { closeAll(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
+    setup.addEventListener('click', function () { setTimeout(function () { menus.forEach(function (m) { m.upd(); }); }, 60); });
+  }
+  if (document.readyState === 'complete') setTimeout(run, 60); else window.addEventListener('load', function () { setTimeout(run, 60); });
+})();
+</script>
+
+<style id="hn-flower-2026-12-14">
+/* Theme taken from the subject's flower: Opium poppy (petal #7A4E7E, calyx/base #4A2B4F, leaf #6F8C80) */
+:root{--accent:#7A4E7E!important;--accent-2:#4A2B4F!important;--accent-deep:#4A2B4F!important;--accent-tint:#F4EDF5!important;
+  --accent-soft:#F4EDF5!important;--accent-text:#4A2B4F!important;--flower-leaf:#6F8C80;
+  --accent-grad:linear-gradient(115deg,#7A4E7E 0%,#4A2B4F 100%)!important;--accent-wash:linear-gradient(180deg,#F4EDF5 0%,transparent 100%)!important}
+/* the 4 px line on top: petal → base, with a thin leaf-green end like a stem */
+body::before{background:linear-gradient(90deg,#7A4E7E 0%,#4A2B4F 88%,#6F8C80 88%,#6F8C80 100%)!important}
+/* the flower sits in a soft petal-tint disc, and its name carries its meaning */
+#setup #ogFlowerSlot>svg{background:radial-gradient(circle,#F4EDF5 0 62%,transparent 63%);border-radius:50%;padding:4px;box-sizing:content-box;width:36px!important;height:36px!important}
+#setup #ogFlowerSlot .og-fl-meta{color:#4A2B4F!important}
+#setup .og-fl-meta .hn-fl-why{color:var(--ink-3);font-weight:500;margin-left:6px}
+#setup .og-fl-meta .hn-fl-why::before{content:"\00b7";margin-right:6px;color:var(--ink-3)}
+#setup h1.title{color:var(--ink)!important}
+/* menus, chips and selected states use the petal tint, not a neutral beige */
+.hn-menu-btn:hover{border-color:#7A4E7E}
+.hn-menu.is-open .hn-menu-btn{border-color:#7A4E7E;box-shadow:0 0 0 3px #F4EDF5}
+.hn-menu-pop label:has(input:checked),.hn-menu-pop button.is-on,.hn-menu-pop button[aria-pressed="true"]{background:#F4EDF5!important;color:#4A2B4F!important}
+#setup .og-dash>.og-stat b{color:#4A2B4F}
+#stage .card>.feedback[hidden]::before,#stage .card>#reveal[hidden]::before{border-color:color-mix(in srgb,#7A4E7E 35%,transparent);background:color-mix(in srgb,#F4EDF5 55%,transparent)}
+</style>
+<script id="hn-flower-js-2026-12-14">
+window.addEventListener('load',function(){setTimeout(function(){var m=document.querySelector('#ogFlowerSlot .og-fl-meta');
+if(m&&!m.querySelector('.hn-fl-why')){var w=document.createElement('span');w.className='hn-fl-why';w.textContent="The flower behind morphine, the first true painkiller";m.appendChild(w);}},80);});
+</script>
 </head>
 <body data-screen="setup">
 <a class="skip-link" href="#stage">Skip to the case</a>
