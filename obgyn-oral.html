@@ -5350,7 +5350,8 @@ html body .hn-menu .hn-menu-pop label span::before,html body .hn-menu .hn-menu-p
     });
     /* quiz: session size */
     var sp = setup.querySelector('.og-sprint-bar');
-    if (sp) { var sl = sp.querySelector('.og-sprint-lbl'); if (sl) sl.style.display = 'none'; make(sp, 'Session', sp.querySelector('.og-sprint-pills')); }
+    if (sp) { var sl = sp.querySelector('.og-sprint-lbl'); if (sl) sl.style.display = 'none'; make(sp, 'Session', sp.querySelector('.og-sprint-pills'));
+      var pb = document.getElementById('presetBar'); if (pb) { pb.appendChild(sp); sp.classList.add('hn-in-presets'); } }
     /* both: every choice group inside Study Settings */
     setup.querySelectorAll('#optBox fieldset.group.sg').forEach(function (f) { make(f, txt(f.querySelector('legend')), f.querySelector('.seg')); });
     /* long lists stay folded until opened */
@@ -5529,9 +5530,24 @@ a,.src-tbtn,.td-link,#setup .link{color:var(--accent-deep)!important}
   #setup .setup-card>.og-dash,#setup .setup-card>#dailyStrip{grid-column:8 / 13!important;grid-row:2 / span 2;justify-self:end;align-self:center;margin:0!important;max-width:none!important}
   #setup .setup-card>.og-dash{justify-content:flex-end!important}
   #setup .setup-card>.og-search-wrap,#setup .setup-card>#oralSearchBox{margin-top:24px!important}
-  #setup .setup-card>#presetBar{grid-column:1 / 7!important}
-  #setup .setup-card>.og-sprint-bar{grid-column:7 / 13!important}
+  #setup .setup-card>#presetBar{grid-column:1 / -1!important}
   #setup .setup-card>.setup-grid-2{grid-column:1 / -1!important}
+}
+/* ===== phone grid (4 columns, 16 px margins) ===== */
+#setup .og-sprint-bar.hn-in-presets{margin:0 0 0 auto!important;display:inline-flex!important}
+#setup #presetBar{display:flex!important;align-items:center}
+@media (max-width:599px){
+  #setup header#ogMasthead{grid-template-columns:36px minmax(0,1fr)!important;column-gap:10px!important;align-items:start!important}
+  #setup #ogFlowerSlot>svg{grid-row:1!important;align-self:start!important;margin-top:2px!important;width:30px!important;height:30px!important}
+  #setup #ogFlowerSlot .og-fl-meta{grid-column:1 / -1!important;grid-row:2!important;margin-top:6px!important;flex-wrap:wrap;row-gap:2px}
+  #setup .og-fl-meta .hn-fl-why{flex-basis:100%;margin-left:0!important}
+  #setup .og-fl-meta .hn-fl-why::before{display:none!important}
+  #setup p#setLede{margin-top:4px!important}
+  #setup .setup-card details>summary{flex-wrap:nowrap!important;min-width:0}
+  #setup .src-title-wrap,#setup .td-title-wrap{min-width:0;overflow:hidden;display:flex;align-items:baseline;gap:8px}
+  #setup .src-sub,#setup .td-sub,#setup .opt-sum,#setup #topicFoldSum{white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;min-width:0}
+  #setup .og-dash>.og-stat,#setup #dailyStrip .daily-stat{padding:5px 10px!important}
+  #setup .hn-menus{gap:8px}
 }
 /* oral numbers as pills too (Today · Mastered · Due) */
 #setup #dailyStrip .daily-meta{gap:8px!important;flex-wrap:wrap}
