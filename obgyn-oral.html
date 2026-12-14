@@ -5520,7 +5520,7 @@ a,.src-tbtn,.td-link,#setup .link{color:var(--accent-deep)!important}
 #setup #optBox>.sg-switches{border:0!important}
 /* laptop and desktop: header on the left, the numbers on the right of the same rows (no empty corner) */
 @media (min-width:1024px){
-  #setup{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hn-gut);align-items:center}
+  #setup:not([hidden]){display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hn-gut);align-items:center}
   #setup>*{grid-column:1 / -1;min-width:0}
   #setup>p.bism{grid-row:1}
   #setup>header#ogMasthead{grid-column:1 / 8;grid-row:2}
