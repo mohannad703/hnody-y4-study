@@ -5540,6 +5540,26 @@ html body[data-screen="work"] main.app #stage .card{display:block!important}
   background:var(--accent-tint);color:var(--accent-deep);font-weight:800}
 #stage details.hn-more[open]>summary::before{content:"\2212"}
 #stage details.hn-more>*:not(summary){margin-top:20px}
+/* v8: "If the question changes": every other option and the one change that makes it right */
+#stage .hn-ifs{margin-top:20px}
+#stage .hn-ifs ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px}
+#stage .hn-ifs li{display:grid;gap:4px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--accent-tint) 45%,var(--surface,#fff))}
+#stage .hn-ifs li.is-mine{outline:2px solid color-mix(in srgb,var(--bad,#C2410C) 55%,transparent)}
+#stage .hn-if-opt{font-weight:700;color:var(--ink,#1a1a1a);display:flex;gap:8px;align-items:baseline}
+#stage .hn-if-l{flex:none;display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:6px;font:800 12px/1 var(--font);
+  background:var(--surface,#fff);color:var(--accent-deep);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent)}
+#stage .hn-if-cond{color:var(--ink-2);padding-left:30px}
+#stage .hn-if-cond b{font-weight:700;color:var(--accent-deep)}
+/* v8 oral: one answer (no 30-second or fill-blank versions), stacked labels, no repeated keyword chips */
+#reveal .view-seg{display:none!important}
+#reveal .ans-bar{display:flex!important;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#reveal .ans-bar h3{margin:0}
+#reveal .ans-tools{display:flex!important;gap:8px!important;margin:0!important;width:auto!important}
+#reveal .ans-tools>button{min-height:40px;padding:6px 14px!important;flex:none!important;width:auto!important}
+#reveal .mem-hook{display:block!important;margin:20px 0 0!important;padding:12px 14px!important;border-radius:12px;
+  background:color-mix(in srgb,var(--accent-tint) 45%,var(--surface,#fff));border:0!important}
+#reveal .mem-hook>.mem-hook-tag{display:block!important;margin:0 0 4px!important;width:auto!important}
+#reveal .chunks-head{margin-top:24px}
 </style>
 
 <script id="hn-oral-more-2026-12-14">
@@ -8137,11 +8157,11 @@ window.HN = (function () {
     if (mem.sayFirst) {
       var sfHtml = mark(mem.sayFirst, it);
       if (clozeRef) sfHtml = toClozeHtml(sfHtml, clozeRef);
-      out += '<div class="say-first-box"><span class="say-first-tag">Say first \u00b7 3s opening anchor</span><p class="say-first-txt">' + sfHtml + '</p></div>';
+      out += '<div class="say-first-box"><span class="say-first-tag">Open with</span><p class="say-first-txt">' + sfHtml + '</p></div>';
     }
     /* Always-visible Must-Say Examiner Wordkeys Strip (tickable!) */
     var wks = (it.wordkeys && it.wordkeys.length) ? it.wordkeys : (it.points || []).slice(0, 6);
-    if (wks.length) {
+    if (false && wks.length) {
       var saidArr = S.checks[it.uid] || [];
       out += '<div class="og-wk-bar is-oral"><div class="og-wk-head"><span class="og-wk-lbl">Must-say wordkeys</span></div><div class="og-wk-chips">' +
         wks.map(function (w, wi) {
@@ -8203,7 +8223,7 @@ window.HN = (function () {
     var o17Wrap = function (s) { var mh = mark(s, it); return clozeRef ? toClozeHtml(mh, clozeRef) : mh; };
     if (it.subqa && it.subqa.length) {
       var sqCls = hs.pct >= 80 ? ' is-good' : (hs.pct >= 45 ? ' is-mid' : '');
-      out += '<div class="chunks-head"><span class="chunks-lbl">All ' + it.subqa.length + ' Sub-Questions Answered (tick what you said)</span>' +
+      out += '<div class="chunks-head"><span class="chunks-lbl">' + it.subqa.length + ' parts \u00b7 tick each one you said</span>' +
         '<span class="hit-pill' + sqCls + '" data-hit-badge>' + hs.hit + '/' + hs.total + ' parts hit</span></div>';
       out += '<ol class="o17-subqa">' + it.subqa.map(function (sq, si) {
         var isHit = !!hitsArr[si];
@@ -8222,7 +8242,7 @@ window.HN = (function () {
       out += renderO17VisualsHtml(it, o17Wrap, true);
       if (mem.chunks.length) {
         var hpCls = hs.pct >= 80 ? ' is-good' : (hs.pct >= 45 ? ' is-mid' : '');
-        out += '<div class="chunks-head"><span class="chunks-lbl">Memory chunks (tick what you said)</span>' +
+        out += '<div class="chunks-head"><span class="chunks-lbl">Tick each point you said</span>' +
           '<span class="hit-pill' + hpCls + '" data-hit-badge>' + hs.hit + '/' + hs.total + ' points hit</span></div>';
         out += '<ul class="mem-chunks">' + mem.chunks.map(function (ch, ci) {
           return renderChunkRow(ch, ci, it, !!hitsArr[ci], clozeRef);
@@ -8282,7 +8302,7 @@ window.HN = (function () {
   }
 
   function answerBlock(it) {
-    return H.keynote(it) + fullAnswerHtml(it, S.viewMode || 'full') + H.refs(it);
+    return H.keynote(it) + fullAnswerHtml(it, 'full') + H.refs(it);
   }
 
   function keysHtml(it, id) {
@@ -8326,11 +8346,6 @@ window.HN = (function () {
   function viewToggleHtml() {
     var vm = S.viewMode || 'full';
     return '<div class="ans-tools">' +
-      '<div class="view-seg" role="group" aria-label="Answer detail level">' +
-        '<button type="button" class="vbtn' + (vm === 'memory' ? ' is-on' : '') + '" data-vm="memory" aria-pressed="' + (vm === 'memory') + '" title="30-second headline summary (M)">30s Summary</button>' +
-        '<button type="button" class="vbtn' + (vm === 'cloze' ? ' is-on' : '') + '" data-vm="cloze" aria-pressed="' + (vm === 'cloze') + '" title="Interactive fill-in-the-blank quiz (C)">Fill-Blanks</button>' +
-        '<button type="button" class="vbtn' + (vm === 'full' ? ' is-on' : '') + '" data-vm="full" aria-pressed="' + (vm === 'full') + '" title="Complete spoken viva answer (F)">Full Answer</button>' +
-      '</div>' +
       (HAS_TTS ? '<button type="button" class="listen-btn read-ans-btn" aria-pressed="false" title="Listen to model answer">' + icons.speaker + '<span>Listen</span></button>' : '') +
       '<button type="button" class="cover-btn" id="coverBtn" aria-pressed="false" aria-label="Blur answer to recite from memory" title="Blur answer so you can recite from memory (R)">' + icons.eyeOff + '<span>Blur</span></button>' +
     '</div>';
@@ -8458,7 +8473,7 @@ window.HN = (function () {
       '<section class="reveal" id="reveal" ' + (shown ? '' : 'hidden') + ' aria-label="Model answer">' +
         yourRecallHtml(it) +
         (it.fig && !it.fig.stem ? H.figure(it, true) : '') +
-        (hasAnswerContent(it) ? '<div class="ans-wrap"><div class="ans-bar"><h3>Model answer' + sayTime(it) + '</h3>' + viewToggleHtml() + '</div><div class="answer" id="ansBody">' + answerBlock(it) + '</div><button type="button" class="cover-msg">Say it out loud, then tap here to check</button></div>' : '') +
+        (hasAnswerContent(it) ? '<div class="ans-wrap"><div class="ans-bar"><h3>Answer</h3>' + viewToggleHtml() + '</div><div class="answer" id="ansBody">' + answerBlock(it) + '</div><button type="button" class="cover-msg">Say it out loud, then tap here to check</button></div>' : '') +
         keysHtml(it, 'ptsCount') +
         trapHtml(it) + followHtml(it) +
         (it.explanation && it.explanation !== it.followUp && it.explanation !== it.trap && !/^Directly grounded/i.test(it.explanation) ? '<p class="rev-why">' + mark(it.explanation, it) + '</p>' : '') +
@@ -8698,7 +8713,7 @@ window.HN = (function () {
       '<button type="button" class="btn btn-primary reveal-btn">' + icons.eye + '<span>Reveal answer</span></button>' +
       '<section class="reveal" hidden aria-label="Model answer">' +
         (it.fig && !it.fig.stem ? H.figure(it, true) : '') +
-        (hasAnswerContent(it) ? '<div class="ans-wrap"><div class="ans-bar"><h3>Model answer' + sayTime(it) + '</h3>' + viewToggleHtml().replace('id="coverBtn"', '') + '</div><div class="answer">' + answerBlock(it) + '</div><button type="button" class="cover-msg">Say it out loud, then tap here to check</button></div>' : '') +
+        (hasAnswerContent(it) ? '<div class="ans-wrap"><div class="ans-bar"><h3>Answer</h3>' + viewToggleHtml().replace('id="coverBtn"', '') + '</div><div class="answer">' + answerBlock(it) + '</div><button type="button" class="cover-msg">Say it out loud, then tap here to check</button></div>' : '') +
         keysHtml(it) + trapHtml(it) + followHtml(it).replace('id="followFold"', '') +
         '<div class="grade inline grade-3">' +
           '<button type="button" class="g miss" data-g="again">' + icons.cross.replace('class="i"', 'class="i sym"') + 'Again</button>' +
