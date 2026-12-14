@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-<meta name="generator" content="hnody-notes 4.4.2">
+<meta name="generator" content="hnody-notes 4.4.2 + temporary fixes 2026-12-14">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Anesthesiology · Y4 Oral &amp; Viva Bank · Oral practice</title>
@@ -5120,6 +5120,98 @@ body::before {
 }
 /* __HN_THEME_END__ */
 </style>
+
+<style id="hn-fix-2026-12-14">
+/* Temporary fix 14 Dec 2026 — one grid for every screen (see hnody-study-apps-audit.md, Part 1 and Part 10) */
+:root{--hn-gut:16px;--hn-mar:16px;--hn-max:100%}
+html:root{--col-work:var(--hn-max)!important;--col-setup:var(--hn-max)!important}
+@media (min-width:480px){:root{--hn-mar:24px}}
+@media (min-width:768px){:root{--hn-gut:24px;--hn-mar:32px}}
+@media (min-width:1024px){:root{--hn-gut:24px;--hn-mar:40px;--hn-max:1200px}}
+@media (min-width:1440px){:root{--hn-gut:32px;--hn-max:1320px}}
+html:root body main.app.app{max-width:var(--hn-max)!important;width:100%;box-sizing:border-box;margin-left:auto;margin-right:auto;
+  padding-left:var(--hn-mar)!important;padding-right:var(--hn-mar)!important}
+html body main.app #setup,html body main.app #work,html body main.app #done,html body main.app #stage{max-width:none!important;width:100%}
+
+/* laptop + desktop: the question on the left 7 columns, the explanation in its own column on the right */
+@media (min-width:1024px){
+  #stage .card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hn-gut);align-items:start}
+  #stage .card>*{grid-column:1 / 8;min-width:0}
+  #stage .card>.feedback,#stage .card>#reveal{grid-column:8 / 13;grid-row:1 / span 40;margin-top:0!important;align-self:start}
+  /* before answering: a quiet note where the explanation will open */
+  #stage .card>.feedback[hidden],#stage .card>#reveal[hidden]{display:block!important}
+  #stage .card>.feedback[hidden]>*,#stage .card>#reveal[hidden]>*{display:none!important}
+  #stage .card>.feedback[hidden]::before,#stage .card>#reveal[hidden]::before{content:"Pick an answer, then the explanation opens here.";
+    display:block;padding:28px 24px;border:1.5px dashed var(--line-faint);border-radius:16px;color:var(--ink-3);font:600 .9375rem/1.45 var(--font);margin-top:8px}
+  #stage .card>#reveal[hidden]::before{content:"Answer out loud, then tap Reveal answer. The model answer opens here."}
+  /* oral: the question keeps 5 columns, the model answer gets 7 */
+  #stage .card:has(>#reveal)>*{grid-column:1 / 6}
+  #stage .card>#reveal{grid-column:6 / 13!important}
+  #stage .q-text{max-width:70ch}
+  /* start page: settings in a right-hand column instead of empty margins */
+  #setup .setup-card{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hn-gut);align-items:start}
+  #setup .setup-card>*{grid-column:1 / -1;min-width:0}
+  #setup .setup-card>.og-dash{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--hn-gut)}
+  #setup .setup-card>.og-dash>.og-stat{justify-content:flex-start;text-align:left}
+}
+/* phones: the card keeps the same 16/24 px margin as everything else */
+@media (max-width:767px){#stage .card{margin-left:0!important;margin-right:0!important}}
+/* comparison tables: one line under the whole row; on phones each row becomes a small card */
+table.cmp th,table.cmp td{border-bottom:1px solid var(--line-faint)!important;vertical-align:top}
+table.cmp thead th:first-child{color:var(--ink-2)}
+@media (max-width:599px){
+  table.cmp,table.cmp tbody,table.cmp tr,table.cmp th,table.cmp td{display:block;width:auto!important}
+  table.cmp thead{display:none}
+  table.cmp tr{border:1px solid var(--line-faint);border-radius:12px;padding:10px 12px;margin:0 0 10px}
+  table.cmp tbody th{border:0!important;padding:0 0 4px!important;font-weight:700}
+  table.cmp td{border:0!important;padding:2px 0!important}
+  table.cmp td[data-h]:not([data-h=""])::before{content:attr(data-h) ": ";font-weight:700;color:var(--ink-3);font-size:.8em;text-transform:uppercase;letter-spacing:.03em}
+}
+/* diagrams on phones and tablets: bigger, swipe sideways instead of 7 px text */
+@media (max-width:767px){
+  .qdiag-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  html body #stage .qdiag .qdiag-scroll svg,html body #stage .qdiag .qdiag-scroll svg.hd{min-width:600px!important;max-width:none!important;width:600px!important;height:auto!important}
+  html body #stage .qdiag .qdiag-scroll figure,html body #stage .qdiag .qdiag-scroll .fig-media{max-width:none!important;width:max-content!important}
+  .qdiag-scroll::after{content:"Swipe sideways to see the whole drawing";display:block;font-size:.75rem;color:var(--ink-3);padding:4px 0}
+}
+/* keyboard hints only on devices with a keyboard and mouse */
+@media (hover:none),(pointer:coarse){ .ff-hint,.grade kbd,p.keys{display:none!important} }
+/* one Listen button on the screen at a time */
+body:has(#dockListenBtn) #listenQBtn{display:none!important}
+/* start bar on the setup page: solid, so the list behind it doesn't show through */
+#setup *:has(>#startBtn){background:var(--paper,#FCFCFA)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* tap targets: the "cross out" button on each option */
+.opt-strike{min-width:44px;min-height:44px}
+</style>
+
+<style id="hn-type-2026-12-14">
+/* Temporary typography fix 14 Dec 2026: 5 sizes, calmer weights, comfortable line length */
+:root{--ty-cap:.8125rem;--ty-sm:.9375rem;--ty-base:1.0625rem;--ty-lg:1.25rem;--ty-xl:1.75rem}
+@media (min-width:1440px){:root{--ty-base:1.125rem;--ty-lg:1.3125rem;--ty-xl:1.875rem}}
+html body{font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#stage p,#stage li,#stage .nwhy,#stage .opt-text{text-wrap:pretty}
+#stage .q-text,h1.title,.verdict{text-wrap:balance}
+/* question stem: one size, medium weight, no squeezed letters */
+#stage .q-text{font-size:var(--ty-lg)!important;font-weight:500!important;line-height:1.5!important;letter-spacing:0!important}
+/* options and every explanation paragraph: the same body size */
+#stage .opt-text,#stage .why p,#stage .idea,#stage .nwhy,#stage .nif,#stage .trap,#stage .remember p,#stage .also li,#stage .tip p,
+#stage .answer,#stage .answer p,#stage .answer li,#stage .note p,#stage .follow-fold-body{font-size:var(--ty-base)!important;line-height:1.6!important}
+#stage .opt-text{line-height:1.45!important}
+#stage .nopt{font-size:var(--ty-base)!important;font-weight:700!important;line-height:1.4!important}
+#stage .idea{font-weight:600!important}
+#stage .remember p{font-weight:600!important;letter-spacing:0!important}
+#stage .why p,#stage .nwhy,#stage .nif,#stage .trap,#stage .remember p,#stage .answer p{max-width:70ch}
+/* small labels: one caption size, readable tracking */
+#stage .why-lab,#stage .og-wk-lbl,#stage .nlist>.why-lab,#stage .label,#stage .q-pos{font-size:var(--ty-cap)!important;letter-spacing:.06em!important;font-weight:800!important}
+#stage .nif-lead{font-size:var(--ty-sm)!important;font-weight:700!important}
+/* tables and numbers */
+#stage table.cmp td,#stage table.cmp th{font-size:var(--ty-sm)!important;line-height:1.45!important;font-variant-numeric:tabular-nums}
+.og-stat b,#progLabel,.q-pos,.g-int{font-variant-numeric:tabular-nums}
+.verdict b{font-size:var(--ty-lg)!important}
+h1.title{font-size:var(--ty-xl)!important;line-height:1.2!important}
+/* spacing between explanation blocks: one rhythm */
+#stage .feedback>*+*,#stage #reveal .ans-wrap>*+*{margin-top:20px!important}
+</style>
 </head>
 <body data-screen="setup">
 <a class="skip-link" href="#stage">Skip to the case</a>
@@ -5475,13 +5567,13 @@ window.HN = (function () {
     var c = normCompare(raw); if (!c) return '';
     var fn = cellFn || md;
     var hasRowHead = c.rows.some(function (r) { return String(r[0] || '').trim() !== ''; });
-    return '<div class="cmp-block"><span class="why-lab">' + esc(c.title || label || 'Compare') + '</span>' +
-      '<div class="cmp-scroll"><table class="cmp"><thead><tr>' + (hasRowHead ? '<th></th>' : '') +
+    return '<div class="cmp-block"><span class="why-lab">' + (hasRowHead ? 'Side by side' : esc(c.title || label || 'Compare')) + '</span>' +
+      '<div class="cmp-scroll"><table class="cmp"><thead><tr>' + (hasRowHead ? '<th scope="col">' + esc(c.title || '') + '</th>' : '') +
       c.cols.map(function (h) { return '<th scope="col">' + md(h) + '</th>'; }).join('') +
       '</tr></thead><tbody>' +
       c.rows.map(function (r) {
         return '<tr>' + (hasRowHead ? '<th scope="row">' + md(r[0] || '') + '</th>' : '') +
-          r.slice(1, c.cols.length + 1).map(function (v) { return '<td>' + fn(v) + '</td>'; }).join('') + '</tr>';
+          r.slice(1, c.cols.length + 1).map(function (v, j) { return '<td data-h="' + esc(String(c.cols[j] || '').replace(/\*/g, '')) + '">' + fn(v) + '</td>'; }).join('') + '</tr>';
       }).join('') +
       '</tbody></table></div></div>';
   }
@@ -7181,7 +7273,7 @@ window.HN = (function () {
   function updateWorkModeBtn() {
     var btn = $('#workModeBtn'); if (!btn) return;
     btn.hidden = S.isMock;
-    btn.textContent = S.studyMode === 'cram' ? 'Cards' : 'Cram';
+    btn.textContent = S.studyMode === 'cram' ? 'Card view' : 'Cram sheet';
     btn.title = S.studyMode === 'cram' ? 'Switch to Viva Cards' : 'Switch to Rapid Cram Sheet';
   }
 
@@ -7881,7 +7973,7 @@ window.HN = (function () {
     var said = (it.structure || []).some(function (r) {
       return r.key === 'trap' && r.text.toLowerCase().replace(/\W+/g, '').indexOf(t.slice(0, 40)) >= 0;
     });
-    return said ? '' : '<div class="note trap"><b>Trap alert</b><p>' + mark(it.trap, it) + '</p></div>';
+    return said ? '' : '<div class="note trap"><b>Don\u2019t fall for</b><p>' + mark(it.trap, it) + '</p></div>';
   }
   function viewToggleHtml() {
     var vm = S.viewMode || 'full';
@@ -8014,7 +8106,7 @@ window.HN = (function () {
       variantsHtml(it) +
       (it.fig && it.fig.stem ? H.figure(it, shown) : '') +
       (S.timer && !shown ? '<div class="timer" role="timer"><div class="timer-track"><i></i></div><span class="timer-text">' + S.timer + ' s</span><button type="button" class="icon-btn timer-pause" aria-label="Pause timer"></button></div>' : '') +
-      (shown ? '' : '<div class="recall-box"><textarea class="recall-pad" id="recallPad" rows="2" placeholder="Optional: jot 2\u20134 key anchors or speak aloud, then press Space...">' + esc(savedNote) + '</textarea><p class="pick-hint">Pause 3 s, say your opening sentence aloud, then press Space or tap Reveal.</p></div>') +
+      (shown ? '' : '<div class="recall-box"><textarea class="recall-pad" id="recallPad" rows="2" placeholder="Say your answer out loud (or jot a few words), then tap Reveal answer">' + esc(savedNote) + '</textarea><p class="pick-hint">Pause 3 seconds, say your opening sentence out loud, then tap Reveal answer.</p></div>') +
       '<section class="reveal" id="reveal" ' + (shown ? '' : 'hidden') + ' aria-label="Model answer">' +
         yourRecallHtml(it) +
         (it.fig && !it.fig.stem ? H.figure(it, true) : '') +
@@ -8412,9 +8504,9 @@ window.HN = (function () {
       dock.innerHTML =
         '<div class="grade slim grade-3">' +
           (canNav ? '<button type="button" class="btn btn-quiet g-back" id="backBtn" ' + (S.idx === 0 ? 'disabled' : '') + ' aria-label="Previous case">' + icons.left + '</button>' : '') +
-          '<button type="button" class="g miss' + (sg === 'miss' ? ' suggest' : '') + (g === 'again' || g === 'missed' ? ' chosen' : '') + '" data-g="again" aria-keyshortcuts="1" title="Re-queues in 3 cards">' + icons.cross.replace('class="i"', 'class="i sym"') + '<span class="g-txt"><b>Again</b><span class="g-int">+3</span></span><kbd>1</kbd></button>' +
-          '<button type="button" class="g hard' + (sg === 'hard' ? ' suggest' : '') + (g === 'hard' ? ' chosen' : '') + '" data-g="hard" aria-keyshortcuts="2" title="Re-queues later, review in 2 days">' + icons.again.replace('class="i"', 'class="i sym"') + '<span class="g-txt"><b>Hard</b><span class="g-int">2d</span></span><kbd>2</kbd></button>' +
-          '<button type="button" class="g nail' + (sg === 'nail' ? ' suggest' : '') + (g === 'mastered' ? ' chosen' : '') + '" data-g="mastered" aria-keyshortcuts="3" title="Mark mastered">' + icons.check.replace('class="i"', 'class="i sym"') + '<span class="g-txt"><b>Got it</b><span class="g-int">' + goodInt + '</span></span><kbd>3</kbd></button>' +
+          '<button type="button" class="g miss' + (sg === 'miss' ? ' suggest' : '') + (g === 'again' || g === 'missed' ? ' chosen' : '') + '" data-g="again" aria-keyshortcuts="1" title="Re-queues in 3 cards">' + icons.cross.replace('class="i"', 'class="i sym"') + '<span class="g-txt"><b>Again</b><span class="g-int">in 3 cards</span></span><kbd>1</kbd></button>' +
+          '<button type="button" class="g hard' + (sg === 'hard' ? ' suggest' : '') + (g === 'hard' ? ' chosen' : '') + '" data-g="hard" aria-keyshortcuts="2" title="Re-queues later, review in 2 days">' + icons.again.replace('class="i"', 'class="i sym"') + '<span class="g-txt"><b>Hard</b><span class="g-int">in 2 days</span></span><kbd>2</kbd></button>' +
+          '<button type="button" class="g nail' + (sg === 'nail' ? ' suggest' : '') + (g === 'mastered' ? ' chosen' : '') + '" data-g="mastered" aria-keyshortcuts="3" title="Mark mastered">' + icons.check.replace('class="i"', 'class="i sym"') + '<span class="g-txt"><b>Got it</b><span class="g-int">' + String(goodInt).replace(/^\+?(\d+)\s*d$/, 'in $1 days').replace(/^\+?(\d+)\s*w$/, 'in $1 weeks').replace(/^\+?(\d+)\s*mo$/, 'in $1 months') + '</span></span><kbd>3</kbd></button>' +
           (canNav && S.idx < S.queue.length - 1 ? '<button type="button" class="btn btn-quiet g-back" id="nextBtn" aria-label="Next case without marking">' + icons.right + '</button>' : '') +
         '</div>';
       if (!H.store.get('swipeHint', 0) && 'ontouchstart' in window) {
