@@ -4570,6 +4570,100 @@ body::before{background:linear-gradient(90deg,#7A4E7E 0%,#4A2B4F 88%,#6F8C80 88%
 window.addEventListener('load',function(){setTimeout(function(){var m=document.querySelector('#ogFlowerSlot .og-fl-meta');
 if(m&&!m.querySelector('.hn-fl-why')){var w=document.createElement('span');w.className='hn-fl-why';w.textContent="The flower behind morphine, the first true painkiller";m.appendChild(w);}},80);});
 </script>
+
+<style id="hn-grid2-2026-12-14">
+/* ===== Grid v2 (14 Dec 2026): one 4 / 8 / 12-column grid shared by every part of the page ===== */
+:root{--hn-list:1}
+@media (min-width:600px){:root{--hn-list:2}}
+@media (min-width:1024px){:root{--hn-list:3}}
+@media (min-width:1440px){:root{--hn-list:4}}
+/* the whole session view is one grid: top bar, card and bottom bar line up on the same columns */
+@media (min-width:1024px){
+  #work .topbar{max-width:none!important}
+  #stage{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hn-gut);align-items:start}
+  #stage>*{grid-column:1 / -1;min-width:0}
+  #stage>.card{display:grid!important;grid-template-columns:subgrid!important;column-gap:var(--hn-gut)}
+  /* quiz: the bottom bar sits under the question column, so Next is right under the options */
+  #stage>#dock:not(.grade-dock){grid-column:1 / 8!important}
+  /* oral: Reveal sits under the question (1–5); grading sits under the model answer (6–12) */
+  #stage:has(#reveal)>#dock:not(.grade-dock){grid-column:1 / -1!important}
+  #stage>#dock.grade-dock{grid-column:6 / 13!important}
+  #stage>#dock{max-width:none!important;width:auto!important;margin-left:0!important;margin-right:0!important}
+  #stage>p.keys{grid-column:1 / 8!important}
+  #stage:has(#reveal)>p.keys{grid-column:1 / -1!important}
+  /* scroll-list layout: every card keeps the same two columns */
+  #stage>.card+.card{margin-top:48px}
+}
+/* tablet: the start page uses the 8-column grid (presets 1–5, session menu 6–8) */
+@media (min-width:768px) and (max-width:1023px){
+  #setup .setup-card{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr));column-gap:var(--hn-gut);row-gap:0!important;align-items:start}
+  #setup .setup-card>*{grid-column:1 / -1;min-width:0}
+  #setup .setup-card>#presetBar{grid-column:1 / 6!important;align-self:center}
+  #setup .setup-card>.og-sprint-bar{grid-column:6 / 9!important;justify-self:end;align-self:center;margin-top:14px!important}
+  #setup .setup-launch-bar{justify-content:flex-end!important}
+}
+/* lists of sources and topics: 1 / 2 / 3 / 4 equal columns */
+#setup .src-grid,#setup #fileSeg.files,#setup #tdGrid{display:grid!important;grid-template-columns:repeat(var(--hn-list),minmax(0,1fr))!important;column-gap:var(--hn-gut)!important;row-gap:8px!important}
+#setup .src-grid>*,#setup #fileSeg.files>label,#setup #tdGrid>*{width:auto!important;min-width:0!important;margin:0!important}
+#setup #fileSeg .topic-tools{grid-column:1 / -1;position:static!important;justify-self:start}
+/* 8-px vertical rhythm inside the explanation and the answer */
+#stage .feedback>*+*,#stage #reveal .ans-wrap>*+*{margin-top:24px!important}
+#stage .nlist ol>li+li{margin-top:8px!important}
+/* tablet: one column, but the reading width never passes 70 characters */
+@media (min-width:768px) and (max-width:1023px){
+  #stage .q-text,#stage .why p,#stage .nwhy{max-width:68ch}
+}
+</style>
+<style id="hn-theme2-2026-12-14">
+/* ===== The flower colour carried through the whole page (meaning colours stay as they are) ===== */
+::selection{background:var(--accent-tint);color:var(--accent-deep)}
+html{scrollbar-color:color-mix(in srgb,var(--accent) 45%,transparent) transparent}
+body{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-tint) 70%,transparent) 0,transparent 320px) no-repeat,var(--paper,#FCFCFA)!important}
+:focus-visible{outline-color:var(--accent)!important}
+a,.src-tbtn,.td-link,#setup .link{color:var(--accent-deep)!important}
+/* start page */
+#setup .og-search-wrap,#setup .oral-search-wrap{border-bottom-color:color-mix(in srgb,var(--accent) 35%,var(--line-faint))!important}
+#setup .og-search-wrap:focus-within,#setup .oral-search-wrap:focus-within{border-bottom-color:var(--accent)!important;box-shadow:0 2px 0 0 var(--accent)}
+#setup .og-dash>.og-stat:first-child{background:var(--accent-tint)!important;border-color:transparent!important}
+#setup .setup-card>fieldset,#setup .setup-card>details,#setup .setup-card>section{border-color:color-mix(in srgb,var(--accent) 18%,var(--line-faint))!important}
+#setup details[open]>summary{color:var(--accent-deep)}
+#setup details>summary .src-title,#setup details>summary .td-title,#setup details>summary .opts-t{transition:color .15s}
+#setup details>summary:hover .src-title,#setup details>summary:hover .td-title,#setup details>summary:hover .opts-t{color:var(--accent-deep)}
+#setup .src-card.is-on,#setup label.file.topic:has(input:checked){background:color-mix(in srgb,var(--accent-tint) 60%,transparent)!important;border-radius:10px}
+#setup input[type=checkbox]:checked{accent-color:var(--accent)}
+.app-footer,#setup .app-footer{color:var(--accent-deep)!important}
+/* session: top bar, options, explanation panel */
+#work .topbar{background:color-mix(in srgb,var(--accent-tint) 45%,var(--paper,#FCFCFA))!important}
+#setup #fileGroup>legend,#setup #fileGroup>p.hint{display:none!important}
+#setup label.file.topic{border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line-faint))!important;box-shadow:none!important}
+#setup label.file.topic input{accent-color:var(--accent)}
+#work .topbar{border-bottom-color:color-mix(in srgb,var(--accent) 30%,var(--line-faint))!important}
+#work .topbar .q-pos,#work #progLabel b{color:var(--accent-deep)}
+#stage .opt:not(.is-locked):hover{background:color-mix(in srgb,var(--accent-tint) 70%,transparent)!important}
+#stage .opt.is-picked:not(.is-locked),#stage .opt[aria-pressed="true"]:not(.is-locked),#stage .opt.is-selected:not(.is-locked){background:var(--accent-tint)!important;box-shadow:inset 3px 0 0 var(--accent)!important}
+#stage .opt.is-picked:not(.is-locked) .opt-key,#stage .opt[aria-pressed="true"]:not(.is-locked) .opt-key{background:var(--accent)!important;color:#fff!important}
+@media (min-width:1024px){
+  #stage .card>.feedback:not([hidden]),#stage .card>#reveal:not([hidden]){background:color-mix(in srgb,var(--accent-tint) 38%,var(--surface,#fff));
+    border:1px solid color-mix(in srgb,var(--accent) 16%,transparent);border-radius:18px;padding:20px 22px 24px!important}
+}
+@media (max-width:1023px){
+  #stage .card>.feedback:not([hidden]){border-top:3px solid var(--accent)!important;padding-top:16px!important}
+}
+#stage .remember{background:color-mix(in srgb,var(--accent-tint) 75%,transparent)!important;border-radius:12px;padding:14px 16px!important;border-left:3px solid var(--accent)!important}
+#stage .idea .why-lab{color:var(--accent-deep)!important}
+#stage .idea{color:var(--ink)!important}
+#stage .cmp-block .why-lab,#stage table.cmp thead th{color:var(--accent-deep)!important}
+#stage table.cmp thead th{border-bottom:2px solid var(--accent)!important}
+#dock{border-top-color:color-mix(in srgb,var(--accent) 22%,var(--line-faint))!important}
+#dock .btn-quiet:hover{color:var(--accent-deep)!important}
+.hn-menu-btn .hn-v{color:var(--accent-deep)!important}
+/* oral */
+#stage .q-stem-bar .label,#stage .ans-bar .label{color:var(--accent-deep)!important}
+#stage .listen-btn{color:var(--accent-deep)!important}
+#stage .listen-btn:hover{background:var(--accent-tint)!important}
+#stage .sq-q,#stage .subq-q{color:var(--accent-deep)!important}
+#stage .grade .g.chosen{box-shadow:0 0 0 2px var(--accent)!important}
+</style>
 </head>
 <body data-screen="setup">
 <a class="skip-link" href="#stage">Skip to the question</a>
