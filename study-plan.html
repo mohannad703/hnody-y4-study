@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>خطتي للامتحان (9 أيام · يوم كامل بالصلوات) — النسائية والتخدير</title>
+<title>خطتي للامتحان (9 أيام · توقيت واقعي بالصلوات) — النسائية والتخدير</title>
 <style>
 
 :root {
@@ -58,7 +58,6 @@ body {
 }
 .app { max-width: 740px; margin: 0 auto; }
 
-/* Minimal Top Bar */
 .top {
   display: flex;
   justify-content: space-between;
@@ -106,7 +105,6 @@ body {
 .pill-btn:hover { border-color: var(--ob); }
 .pill-btn.timer-on { background: var(--ob); color: #fff; border-color: var(--ob); }
 
-/* Summary Strip */
 .summary {
   background: var(--card);
   border: 1px solid var(--line);
@@ -155,7 +153,6 @@ body {
 }
 .bar-txt { font-size: 13px; font-weight: 800; color: var(--muted); white-space: nowrap; }
 
-/* Next-Action Focus Banner */
 .next-box {
   background: var(--card);
   border: 1.5px solid var(--ob);
@@ -187,7 +184,6 @@ body {
 }
 .next-go.an { background: var(--an); }
 
-/* 3 Collapsible Helper Drawers */
 .drawer-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
 .d-btn {
   font-family: inherit;
@@ -230,7 +226,6 @@ body {
 .app-tile span { font-size: 12px; color: var(--muted); }
 .ltr { direction: ltr; unicode-bidi: embed; display: inline-block; font-weight: 700; }
 
-/* Horizontal Day Strip */
 .day-strip-wrap { margin-bottom: 14px; }
 .day-strip {
   display: flex;
@@ -261,7 +256,6 @@ body {
 .dtab.active.done-day { background: var(--ok); color: #fff; }
 .dtab.active.done-day b { color: #fff; }
 
-/* Day Card */
 .day-card {
   background: var(--card);
   border: 1px solid var(--line);
@@ -290,7 +284,6 @@ body {
   white-space: nowrap;
 }
 
-/* Prayer Anchor Pill (Clickable & Auto-Saved!) */
 .pray-bar {
   width: 100%;
   font-family: inherit;
@@ -321,14 +314,8 @@ body {
   color: var(--muted);
   cursor: default;
 }
-.pray-bar .p-time {
-  font-size: 12px;
-  font-weight: 700;
-  opacity: .85;
-  white-space: nowrap;
-}
+.pray-bar .p-time { font-size: 12px; font-weight: 700; opacity: .85; white-space: nowrap; }
 
-/* Task Item */
 .task {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -337,6 +324,7 @@ body {
   background: var(--soft);
 }
 .task.done { background: var(--ok-bg); border-color: var(--ok-line); }
+.task.deferred { opacity: .62; border-style: dashed; }
 .task-row { display: flex; align-items: flex-start; gap: 11px; cursor: pointer; }
 .chk {
   width: 24px;
@@ -365,11 +353,10 @@ body {
 .task.done .t-title { text-decoration: line-through; color: var(--muted); }
 .t-desc { font-size: 13.4px; color: var(--muted); margin-top: 5px; }
 
-/* Clickable Individual File Chips */
 .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-right: 35px; }
 .chip {
   font-family: inherit;
-  font-size: 12.8px;
+  font-size: 12.6px;
   padding: 4px 10px;
   border-radius: 8px;
   background: var(--card);
@@ -392,7 +379,7 @@ body {
 .chip.an .num { color: var(--an); }
 .chip.chip-done .num { color: var(--ok); }
 .chip .mode {
-  font-size: 10.6px;
+  font-size: 10.5px;
   font-weight: 800;
   padding: 0 5px;
   border-radius: 4px;
@@ -401,8 +388,9 @@ body {
 }
 .chip .mode.deep { background: var(--ob-bg); color: var(--ob); }
 .chip.an .mode.deep { background: var(--an-bg); color: var(--an); }
+.chip .est { font-size: 11px; color: var(--muted); font-weight: 700; }
 
-.t-links { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; padding-right: 35px; }
+.t-links { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; padding-right: 35px; align-items: center; }
 .go-link {
   font-size: 12.5px;
   font-weight: 800;
@@ -415,8 +403,29 @@ body {
 }
 .go-link.ob { border-color: var(--ob); color: var(--ob); }
 .go-link.an { border-color: var(--an); color: var(--an); }
+.defer-btn {
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 8px;
+  border: 1px dashed var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  margin-right: auto;
+}
+.defer-btn:hover { border-color: var(--gold); color: var(--gold); }
 
-/* Auto-Saving Daily Note */
+.deferred-box {
+  background: var(--gold-bg);
+  border: 1px dashed var(--gold);
+  border-radius: 11px;
+  padding: 11px 13px;
+  margin: 10px 0;
+}
+.deferred-box b { font-size: 13px; color: var(--gold); display: block; margin-bottom: 6px; }
+
 .day-note {
   width: 100%;
   margin-top: 12px;
@@ -451,7 +460,7 @@ body {
   .sum-head h1 { font-size: 18.5px; }
 }
 @media print {
-  .top-actions, .day-strip-wrap, .drawer-btns, .bottom-nav, .next-box, .day-note { display: none !important; }
+  .top-actions, .day-strip-wrap, .drawer-btns, .bottom-nav, .next-box, .day-note, .defer-btn { display: none !important; }
   body { background: #fff; padding: 0; }
   .day-card { break-inside: avoid; }
 }
@@ -475,10 +484,10 @@ body {
 
   <section class="summary">
     <div class="sum-head">
-      <h1>خطة الـ 9 أيام الكاملة — النسائية والتخدير</h1>
+      <h1>خطة الـ 9 أيام الواقعية — النسائية والتخدير</h1>
       <span class="countdown">الامتحان: 23 ديسمبر · النوم 10:00 م</span>
     </div>
-    <div class="sum-note">✓ ملفات النسائية #01–#08 منجزة بالكامل (قراءة + حلّ أسئلة) — نبدأ اليوم مباشرة من #41 و #15 · اليوم مرتّب بالصلوات الخمس</div>
+    <div class="sum-note">✓ #01–#08 نسائية منجزة (قراءة وحلّ) · كل جلسة محسوبة بدقائق السلايدات الفعلية · مرتّبة بالصلوات الخمس</div>
     <div class="bar-row">
       <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
       <span class="bar-txt" id="barTxt">0 / 0 (0%)</span>
@@ -495,7 +504,7 @@ body {
 
   <div class="drawer-btns">
     <button type="button" class="d-btn" data-panel="pApps">التطبيقات الأربعة ↗</button>
-    <button type="button" class="d-btn" data-panel="pRules">نظام اليوم والصلاة</button>
+    <button type="button" class="d-btn" data-panel="pRules">منهجية التوقيت الواقعي</button>
     <button type="button" class="d-btn" data-panel="pNums">أرقام ليلة الامتحان</button>
   </div>
 
@@ -505,7 +514,7 @@ body {
   </section>
 
   <section class="panel" id="pRules">
-    <h3>كيف تمشي على خطة اليوم الكامل دون إرهاق؟</h3>
+    <h3>لماذا هذه الخطة واقعية 100% بلا مبالغة؟</h3>
     <ul id="rulesList"></ul>
   </section>
 
@@ -529,12 +538,12 @@ body {
 </div>
 
 <script>
-window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"cls": "ob", "url": "obgyn-quiz.html", "name": "كويز النسائية", "meta": "579 سؤال · شروحات v2.0"}, {"cls": "ob", "url": "obgyn-oral.html", "name": "شفوي النسائية", "meta": "247 حالة · Memory & Cloze"}, {"cls": "an", "url": "anesthesiology-quiz.html", "name": "كويز التخدير", "meta": "126 سؤال · شروحات v2.0"}, {"cls": "an", "url": "anesthesiology-oral.html", "name": "شفوي التخدير", "meta": "45 حالة + 12 صورة أجهزة"}], "rules": ["<b>يوم دراسي كامل ومرتّب بالصلوات الخمس:</b> من بعد الفجر (7:30 ص) حتى 9:45 م — مع <b>النوم الثابت الساعة 10:00 م</b> لتستيقظ نشيطاً للفجر كل يوم (~8.5 ساعات دراسة صافية).", "<b>حفظ فوري على كل نقرة:</b> اضغط على أي مهمة أو ملف فردي (#41، #15...) أو صلاة أو ملاحظة — يُحفظ كل شيء تلقائياً فوراً.", "<b>الفرق بين <span style='color:var(--ob)'>ملخص Digest</span> و <span style='color:var(--muted)'>IMP سريع</span>:</b> كل دروس <b>الأولوية الأولى (Tier 1)</b> في النسائية والتخدير تقرأ لها <b>الـ Digest الكامل</b> للفهم العميق، أما الدروس المساندة (Tier 2) فيكفيها ملف <b>النقاط المهمة (IMP)</b> في 15 دقيقة.", "<b>ميزة الـ 8.5 ساعات يومياً:</b> بهذه الخطة ستنهي <b>كل الـ 579 كويز نسائية + كل الـ 247 شفوي نسائية + كل التخدير مرتين + يومين كاملين للمراجعة وتصفير الأخطاء!</b>"], "numbers": ["<b>تسمم الحمل (PE):</b> الولادة عند <b>≥34 أسبوعاً</b> (مع علامات شديدة) أو <b>≥37 أسبوعاً</b> (دونها) + <span class='ltr'>MgSO₄</span>.", "<b>الحمل الهاجر (MTX):</b> نجاح = هبوط <span class='ltr'>β-hCG ≥15%</span> بين يوم 4 و 7؛ ممنوع مع نبض جنيني أو تمزق.", "<b>عامل Rh:</b> متابعة فقر دم الجنين بـ <span class='ltr'>MCA-PSV (&gt;1.5 MoM)</span> · إبرة <span class='ltr'>Anti-D</span> بالأسبوع 28 وخلال 72 س بعد الولادة.", "<b>سن اليأس:</b> 12 شهراً انقطاع (متوسط 51–52)، مبكر 40–44، <span class='ltr'>POI &lt;40</span> · بديل HRT: <span class='ltr'>Fezolinetant + CBT</span>.", "<b>الصيام (NPO):</b> سوائل صافية <b>2 س</b> · حليب أم <b>4 س</b> · وجبة خفيفة <b>6 س</b> · وجبة دسمة <b>8 س</b>.", "<b>التخدير والطوارئ:</b> <span class='ltr'>SpO₂</span> على <b>660 / 940 nm</b> · نقل دم <b>Hb &lt;7</b> (قلبي <b>&lt;8</b>) · <span class='ltr'>LAST → 20% Intralipid</span> · ارتفاع مفاجئ في <span class='ltr'>ETCO₂ = ROSC</span> · كثرة <span class='ltr'>0.9% NaCl</span> تسبب <b>NAGMA</b> · الـ <span class='ltr'>HES</span> ممنوع بالإنتان."], "days": [{"idx": 0, "date": "2026-12-14", "short": "يوم 1", "subDate": "14 ديس", "title": "اليوم 1 — اليوم الاثنين 14 ديسمبر (يبدأ الآن)", "goal": "معايرة امتحان 26-27 + أقوى درسين نسائية (#41 · #15) مع حلّهما + بداية التخدير قبل نوم 10:00 م", "hrs": "5.5 ساعات (من الآن حتى 10 م)", "items": [{"id": "d1_1", "subj": "rev", "window": "الآن – 3:30 م", "dur": "45 د", "title": "ابدأ بامتحان ★ 26-27 Written (30 نسائية + 10 تخدير)", "desc": "افهم نمط أسئلة 26-27 واقرأ كل سطر (⇄ If asked) عند كل سؤال تخطئ فيه.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"], ["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "prayer", "id": "p0_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d1_2", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "قراءة أهم درسين نسائية (#41 الأورام الحميدة · #15 النزف الرحمي)", "files": [["#41", "الأورام الحميدة بالرحم (Fibroids)", "Digest"], ["#15", "النزف الرحمي (AUB)", "Digest"]], "desc": "بما أنك أنهيت #01–#08 (قراءة وحلّ ✓)، نبدأ فوراً بأعلى درسين تكراراً في الامتحان: تصنيف FIGO وتنكسات الليفوم و PALM-COEIN."}, {"type": "prayer", "id": "p0_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d1_3", "subj": "ob", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "حلّ أسئلة #41 و #15 فوراً (~50 كويز + ~18 شفوي)", "desc": "ثبّت ما قرأته مباشرة في تطبيقي النسائية واقرأ الخيارات الخاطئة.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"], ["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p0_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d1_4", "subj": "an", "window": "7:35 – 9:35 م", "dur": "ساعتان", "title": "جلسة تخدير 1: المراقبة + تقييم ما قبل العملية + أساسيات التخدير", "files": [["#05", "المراقبة (Monitoring)", "Digest"], ["#06", "تقييم ما قبل العملية", "Digest"], ["#01", "أساسيات التخدير", "Digest"]], "desc": "اقرأ الملفات الثلاثة ثم حلّ 30 سؤال كويز تخدير + 10 بطاقات شفوي (ASA I–VI · الصيام 2-4-6-8 · المراقبة الأربعة).", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم (لتستيقظ نشيطاً للفجر)", "time": "10:00 م"}]}, {"idx": 1, "date": "2026-12-15", "short": "يوم 2", "subDate": "15 ديس", "title": "اليوم 2 — الثلاثاء 15 ديسمبر", "goal": "أمراض نساء عالية الوزن (عنق الرحم · PCOS · بطانة مهاجرة · PID) + الطريق الهوائي والإنعاش", "hrs": "~8.5 ساعات دراسة صافية", "items": [{"type": "prayer", "id": "p1_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d2_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "4.5 ساعات (مع استراحتين)", "title": "قراءة 4 دروس رئيسية في النسائية", "files": [["#25", "آفات عنق الرحم (HPV/CIN)", "Digest"], ["#14", "تكيس المبايض (PCOS)", "Digest"], ["#22", "بطانة الرحم المهاجرة", "Digest"], ["#18", "التهاب الحوض (PID)", "Digest"]], "desc": "استخدم مؤقت 25 د + 5 د راحة. ركّز على Pap/HPV، معايير روتردام، وعلاج Endometriosis و PID."}, {"type": "prayer", "id": "p1_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d2_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "ساعة ونصف", "title": "حلّ كويز دروس الصباح الأربعة (~85 سؤال)", "desc": "فلتر هذه المواضيع الأربعة في كويز النسائية واقرأ صف (Your pick) و (⇄ If asked) عند كل خطأ.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p1_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d2_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "حلّ شفوي نفس المواضيع (~40 حالة شفوي)", "desc": "درّب لسانك على قول جملة (Say First) خلال 3 ثوانٍ واضغط على كلمات (Must-Say Wordkeys).", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p1_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d2_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "قراءة 3 ملفات تخدير: الطريق الهوائي + الإنعاش + القصور التنفسي", "files": [["#04", "الطريق الهوائي (Airway)", "Digest"], ["#08", "الإنعاش (ACLS)", "Digest"], ["#19", "القصور التنفسي", "Digest"]], "desc": "ركّز على Mallampati/Cormack-Lehane و LMA وخوارزمية VF/ROSC."}, {"type": "prayer", "id": "p1_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d2_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "ساعتان", "title": "حلّ 35 سؤال كويز تخدير + 12 بطاقة شفوي + مراجعة أخطاء أمس", "desc": "شمل 15 دقيقة مراجعة أخطاء يوم 1 قبل النوم.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 2, "date": "2026-12-16", "short": "يوم 3", "subDate": "16 ديس", "title": "اليوم 3 — الأربعاء 16 ديسمبر", "goal": "أورام المبيض وسن اليأس والشعرانية والإسقاط + أدوية التخدير والمخدر الموضعي", "hrs": "~8.5 ساعات دراسة صافية", "items": [{"type": "prayer", "id": "p2_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d3_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "4.5 ساعات (مع استراحتين)", "title": "قراءة 5 دروس نسائية عالية التكرار", "files": [["#37", "أورام المبيض والأنبوب", "Digest"], ["#40", "سن اليأس (Menopause/HRT)", "Digest"], ["#16", "الشعرانية (Hirsutism)", "Digest"], ["#17", "الأمراض الجنسية (STDs)", "Digest"], ["#45", "الإسقاط المتكرر (APS)", "Digest"]], "desc": "ركّز على واسمات أورام المبيض و Sertoli-Leydig، موانع HRT + Fezolinetant، و APS."}, {"type": "prayer", "id": "p2_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d3_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "ساعة ونصف", "title": "حلّ كويز هذه الدروس الخمسة (~90 سؤال)", "desc": "اقرأ كل خيار خاطئ (Your pick) وتثبيت الفروقات بين أورام المبيض والأمراض الجنسية.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p2_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d3_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "حلّ شفوي هذه المواضيع (~40 حالة شفوي)", "desc": "ركز على حالات سن اليأس، أورام المبيض، والإسقاط المتكرر.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p2_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d3_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "قراءة 3 ملفات تخدير: أدوية التخدير + التخدير الموضعي + التهوية الآلية", "files": [["#09", "أدوية التخدير", "Digest"], ["#10", "التخدير الموضعي (LAST)", "Digest"], ["#18", "التهوية الآلية", "Digest"]], "desc": "ركّز على Propofol/Ketamine، Sugammadex، قاعدة Two-i، و Intralipid 20%."}, {"type": "prayer", "id": "p2_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d3_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "ساعتان", "title": "حلّ 35 سؤال كويز تخدير + 12 بطاقة شفوي + مراجعة أخطاء أمس", "desc": "قبل النوم: 15 دقيقة مراجعة سريعة لأخطاء اليوم 2.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 3, "date": "2026-12-17", "short": "يوم 4", "subDate": "17 ديس", "title": "اليوم 4 — الخميس 17 ديسمبر", "goal": "قلب التوليد (النزوف · سكري الحمل · تسمم الحمل · TORCH) + إنهاء كل مادة التخدير ✓", "hrs": "~8.5 ساعات دراسة صافية", "items": [{"type": "prayer", "id": "p3_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d4_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "4.5 ساعات (مع استراحتين)", "title": "قراءة أقوى 4 دروس توليد (جوهر الامتحان)", "files": [["#31", "نزوف الحمل والولادة (APH/PPH)", "Digest"], ["#35", "سكري الحمل (GDM)", "Digest"], ["#29", "ارتفاع ضغط الحمل (PE/HELLP)", "Digest"], ["#10", "الأخماج الجنينية (TORCH)", "Digest"]], "desc": "ركّز على توقيت الولادة في PE (34 vs 37)، معايير HELLP، تشخيص GDM، وأسباب الوهن الرحمي."}, {"type": "prayer", "id": "p3_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d4_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "ساعة ونصف", "title": "حلّ كويز دروس التوليد الأربعة (~95 سؤال)", "desc": "ثبّت كل الأرقام الفاصلة في التوليد.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p3_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d4_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "حلّ شفوي التوليد (~45 حالة شفوي)", "desc": "HELLP و GDM و PPH من أكثر حالات الشفوي تكراراً في 25-26 و 26-27.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p3_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d4_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "آخر ملفات التخدير: السوائل + نقل الدم (Digest) + المساندة (IMP)", "files": [["#07", "السوائل والشوارد", "Digest"], ["#12", "نقل الدم", "Digest"], ["#03", "غازات الدم (ABG)", "IMP"], ["#13", "موت الدماغ", "IMP"], ["#11", "الإنتان", "IMP"], ["#16", "الصدمة", "IMP"]], "desc": "قراءة مركّزة للنقاط المهمة فقط (10 دقائق لكل ملف)."}, {"type": "prayer", "id": "p3_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d4_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "ساعتان", "title": "إنجاز كامل التخدير ✓ (آخر 26 كويز 126/126 + 12 صورة أجهزة 45/45)", "desc": "مبروك! بنهاية الليلة تكون قد أنهيت مادة التخدير 100% قبل الامتحان بـ 5 أيام كاملة!", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير (الأجهزة) ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 4, "date": "2026-12-18", "short": "يوم 5", "subDate": "18 ديس", "title": "اليوم 5 — الجمعة 18 ديسمبر", "goal": "إكمال كل دروس النسائية المهمة (GTD · بطن حاد · أمراض جهازية · PPROM · بطانة الرحم) + تثبيت التخدير", "hrs": "~8 ساعات دراسة صافية", "items": [{"type": "prayer", "id": "p4_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d5_1", "subj": "ob", "window": "7:30 ص – 12:30 م", "dur": "4 ساعات (مع صلاة الجمعة)", "title": "قراءة 5 دروس مهمة في التوليد والنسائية", "files": [["#38", "الحمل العنقودي (GTD)", "Digest"], ["#12", "البطن الحاد", "Digest"], ["#20", "الأمراض الجهازية بالحمل", "IMP"], ["#09", "الولادة المبكرة (PPROM)", "IMP"], ["#27", "سرطان بطانة الرحم", "IMP"]], "desc": "ركّز على فرق المول الكامل والجزئي و PSTT، تدبير PPROM حسب الأسبوع، والتواء المبيض."}, {"type": "prayer", "id": "p4_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d5_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "ساعة ونصف", "title": "حلّ كويز الدروس الخمسة (~90 سؤال)", "desc": "تثبيت فوري مع قراءة كل سطر (⇄ If asked).", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p4_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d5_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "حلّ شفوي الدروس الخمسة (~40 حالة شفوي)", "desc": "خاصة حالات GTD و PPROM وسرطان بطانة الرحم.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p4_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d5_4", "subj": "ob", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "قراءة سريعة (IMP فقط): آفات الفرج + العقم + Rh + السلس البولي", "files": [["#13", "آفات الفرج (Lichen/dVIN)", "IMP"], ["#19", "العقم (Infertility)", "IMP"], ["#34", "عدم توافق Rh", "IMP"], ["#43", "السلس البولي (UI)", "IMP"]], "desc": "15 دقيقة لكل ملف IMP (هذه الأربعة تكررت مباشرة في أسئلة 26-27!)."}, {"type": "prayer", "id": "p4_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d5_5", "subj": "an", "window": "7:35 – 9:30 م", "dur": "ساعة و50 د", "title": "دورة تثبيت التخدير 1: أعد حلّ كل أخطاء التخدير + وضع Cloze للشفوي", "desc": "تصفية أخطاء كويز التخدير + تدريب سريع على الأرقام في الـ 45 بطاقة تخدير.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 5, "date": "2026-12-19", "short": "يوم 6", "subDate": "19 ديس", "title": "اليوم 6 — السبت 19 ديسمبر", "goal": "إغلاق كل كويز النسائية (579/579 ✓) + كل شفوي النسائية (247/247 ✓) + ملفات Tier 2 المتبقية", "hrs": "~8.5 ساعات دراسة صافية", "items": [{"type": "prayer", "id": "p5_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d6_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "4.5 ساعات (مع استراحتين)", "title": "تصفية كل الأسئلة المتبقية في كويز النسائية (حتى 579/579 ✓)", "desc": "أنهِ كل ما تبقى من (Final 25-26 · Midterm 25-26 · Q-Bank) — مع قراءة الشرح عند كل خطأ.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p5_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d6_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "ساعة ونصف", "title": "مسح IMP سريع لآخر الدروس المساندة (التوائم · مراقبة الجنين · NST)", "files": [["#42", "الحمل التوأمي", "IMP"], ["#33", "مراقبة الجنين (NST/CTG)", "IMP"], ["#24", "سرطان الفرج", "IMP"], ["#26", "سرطان عنق الرحم", "IMP"]], "desc": "20 دقيقة لكل ملف IMP فقط—يكفي لتغطية أي سؤال جديد منها."}, {"type": "prayer", "id": "p5_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d6_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "إغلاق كل حالات شفوي النسائية المتبقية (حتى 247/247 ✓)", "desc": "ركّز أولاً على حالات ★ 26-27 (23 حالة) وحالات 25-26 ثم ما تبقى من البنك.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p5_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d6_4", "subj": "rev", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "مساحة مرونة (Buffer): أكمل أي ملف أو سؤال متأخر من الأيام 1–5", "desc": "إذا كنت منجزاً كل شيء، استخدم الساعة لتحميل ومراجعة ملف الأخطاء PDF."}, {"type": "prayer", "id": "p5_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d6_5", "subj": "an", "window": "7:35 – 9:30 م", "dur": "ساعة و50 د", "title": "مراجعة التخدير الكاملة: إعادة كل الـ 126 سؤال تخدير بسرعة (Sprint)", "desc": "حلّ سريع للـ 126 سؤال تخدير لتتأكد أن علامتك في التخدير فوق 90%.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 6, "date": "2026-12-20", "short": "يوم 7", "subDate": "20 ديس", "title": "اليوم 7 — الأحد 20 ديسمبر (يوم الأخطاء الأول + تشديد الشفوي)", "goal": "تصفير كل أخطاء النسائية والتخدير + تثبيت حالات الشفوي الصعبة", "hrs": "~8 ساعات دراسة صافية", "items": [{"type": "prayer", "id": "p6_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d7_1", "subj": "rev", "window": "7:30 ص – 1:00 م", "dur": "4.5 ساعات", "title": "تصفير أخطاء كويز النسائية (جولة كاملة على كل ما أخطأت به)", "desc": "اضغط (Download Mistakes PDF) في كويز النسائية وأعد حل كل الأسئلة الخاطئة والمعلّمة حتى تصبح أخطاؤك صفراً.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p6_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d7_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "ساعة ونصف", "title": "مراجعة أضعف 3–4 ملفات نسائية لديك فقط", "desc": "افتح ملفات النقاط المهمة (IMP) للمواضيع التي ظهرت فيها أغلب أخطاؤك صباحاً."}, {"type": "prayer", "id": "p6_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d7_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "بروفة شفوي النسائية بوضع Memory 30s (حالات 26-27 و 25-26)", "desc": "قل الإجابة بصوت عالٍ واضغط على كل كلمة مفتاحية نطقتها.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p6_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d7_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "مراجعة صور أجهزة التخدير الـ 12 + شاشة المراقبة + كل أخطاء التخدير", "desc": "تأكد أنك تسمّي كل جهاز وكل جزء في الأنبوب الرغامي والشاشة دون تردد.", "links": [["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "prayer", "id": "p6_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d7_5", "subj": "rev", "window": "7:35 – 9:30 م", "dur": "ساعة و50 د", "title": "إعادة امتحانات 25-26 الكاملة (Midterm + Final + Group B/D)", "desc": "محاكاة حقيقية لضبط السرعة والثقة.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"], ["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 7, "date": "2026-12-21", "short": "يوم 8", "subDate": "21 ديس", "title": "اليوم 8 — الاثنين 21 ديسمبر (محاكاة شاملة كتابي + شفوي)", "goal": "امتحان تجريبي كامل للكتابي + بروفة شفوي كاملة للمادتين", "hrs": "~7.5 ساعات دراسة صافية", "items": [{"type": "prayer", "id": "p7_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d8_1", "subj": "rev", "window": "7:30 ص – 1:00 م", "dur": "4 ساعات", "title": "محاكاة امتحان كتابي شامل: ★ 26-27 + 100 سؤال عشوائي نسائية + 50 تخدير", "desc": "اختبر نفسك بوقت محدد بدون النظر للإجابة، ثم راجع فقط ما أخطأت فيه.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"], ["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "prayer", "id": "p7_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d8_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "ساعة ونصف", "title": "تصفح ورقة (Cram Sheet) لشفوي النسائية — النصف الأول", "desc": "اقرأ الـ Say First والكلمات المفتاحية بسرعة لتثبيت الذاكرة.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p7_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d8_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "ساعة و50 د", "title": "تصفح ورقة (Cram Sheet) لشفوي النسائية — النصف الثاني + الحالات الصعبة", "desc": "درّب نفسك بوضع Mock Viva على الحالات التي ما زالت ثقيلة.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p7_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d8_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "ساعة", "title": "جولة كاملة على كل الـ 45 بطاقة شفوي تخدير (Memory 30s + Cloze)", "desc": "بإذن الله تكون حافظاً للتخدير عن ظهر قلب الآن.", "links": [["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "prayer", "id": "p7_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d8_5", "subj": "rev", "window": "7:35 – 9:15 م", "dur": "ساعة و40 د", "title": "قراءة ملف الأخطاء PDF (A4) النهائي للمادتين فقط", "desc": "تجهيز ذهني هادئ قبل ليلة الامتحان غداً."}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 8, "date": "2026-12-22", "short": "يوم 9", "subDate": "22 ديس", "title": "اليوم 9 — الثلاثاء 22 ديسمبر (ليلة الامتحان — هادئة وخفيفة)", "goal": "ممنوع فتح أي ملف جديد · تثبيت خفيف للأخطاء والأرقام + نوم الساعة 9:30 م", "hrs": "~5 ساعات خفيفة فقط", "items": [{"type": "prayer", "id": "p8_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d9_1", "subj": "rev", "window": "8:00 ص – 11:30 ص", "dur": "3 ساعات خفيفة", "title": "قراءة هادئة لملفات الأخطاء PDF + إعادة امتحان ★ 26-27 الأخير", "desc": "ستلاحظ أنك تحل 26-27 الآن بثقة وسرعة عالية.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"], ["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "prayer", "id": "p8_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d9_2", "subj": "an", "window": "2:00 – 3:15 م", "dur": "ساعة و15 د", "title": "مراجعة نهائية سريعة لـ Cram Sheet التخدير + الـ 12 جهازاً", "desc": "أرقام ASA · NPO · GCS · 660/940nm · Intralipid · السوائل.", "links": [["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "prayer", "id": "p8_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d9_3", "subj": "ob", "window": "3:50 – 5:15 م", "dur": "ساعة و25 د", "title": "مراجعة نهائية سريعة لأهم 23 حالة شفوي نسائية (★ 26-27)", "desc": "ترديد جملة Say First فقط دون إجهاد.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p8_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d9_4", "subj": "rev", "window": "6:15 – 7:00 م", "dur": "45 دقيقة", "title": "قراءة ورقة (أرقام ليلة الامتحان) بالأعلى + تجهيز أغراض الامتحان", "desc": "جهّز هويتك، أقلامك، السماعة/المعطف إن لزم، وأغلق كل الكتب."}, {"type": "prayer", "id": "p8_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d9_5", "subj": "rev", "window": "7:35 – 9:30 م", "dur": "راحة تامة", "title": "راحة ذهنية، دعاء، ونوم مبكر قبل الساعة 10:00 م", "desc": "أنت عملت ما عليك بالكامل خلال 9 أيام — توكل على الله ونم جيداً لامتحان 23 ديسمبر!"}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}]};
+window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_realistic_v4", "apps": [{"cls": "ob", "url": "obgyn-quiz.html", "name": "كويز النسائية", "meta": "579 سؤال · شروحات v2.0"}, {"cls": "ob", "url": "obgyn-oral.html", "name": "شفوي النسائية", "meta": "247 حالة · Memory & Cloze"}, {"cls": "an", "url": "anesthesiology-quiz.html", "name": "كويز التخدير", "meta": "126 سؤال · شروحات v2.0"}, {"cls": "an", "url": "anesthesiology-oral.html", "name": "شفوي التخدير", "meta": "45 حالة + 12 صورة أجهزة"}], "rules": ["<b>حساب وقت حقيقي مبني على عدد السلايدات الفعلي (بلا مبالغة):</b> كل Digest يُحسب حسب حجمه الفعلي (30 د للملف الصغير مثل #31 أو #29، و50–60 د للمتوسط مثل #15 أو #06، و80 د للكبير مثل #41). ولا نضع أبداً 3 ملفات Digest في ساعتين!", "<b>قرار Digest أم IMP حسب حجم الملف وعائده (وليس قاعدة عمياء):</b> الدروس عالية الأهمية التي حجمها معقول (≤55 سلايد) تقرأ لها <b>Digest كامل</b>؛ أما الملفات الضخمة جداً (74–96 سلايد مثل #20 و#09 و#19 و#17) فتقرأ لها <b>IMP سريع (25–30 د)</b> ثم ترجع للـ Digest فقط في النقاط التي تخطئ فيها بالكويز.", "<b>توقيت الأسئلة واقعي أيضاً:</b> كل <b>سؤال كويز = 1.5 دقيقة</b> (لأنك تقرأ الخيارات الخاطئة و⇄ If asked)، وكل <b>حالة شفوي = 3 دقائق</b> (نطق بصوت عالٍ + Wordkeys).", "<b>زر (أجّل لوقت المرونة ↷):</b> لو تعبت أو تأخرت في مهمة بأي يوم، اضغط الزر فتنتقل تلقائياً إلى <b>يوم 7 (يوم المرونة)</b> دون أن تتراكم عليك وتنهار الخطة."], "numbers": ["<b>تسمم الحمل (PE):</b> الولادة عند <b>≥34 أسبوعاً</b> (مع علامات شديدة) أو <b>≥37 أسبوعاً</b> (دونها) + <span class='ltr'>MgSO₄</span>.", "<b>الحمل الهاجر (MTX):</b> نجاح = هبوط <span class='ltr'>β-hCG ≥15%</span> بين يوم 4 و 7؛ ممنوع مع نبض جنيني أو تمزق.", "<b>عامل Rh:</b> متابعة فقر دم الجنين بـ <span class='ltr'>MCA-PSV (&gt;1.5 MoM)</span> · إبرة <span class='ltr'>Anti-D</span> بالأسبوع 28 وخلال 72 س بعد الولادة.", "<b>سن اليأس:</b> 12 شهراً انقطاع (متوسط 51–52)، مبكر 40–44، <span class='ltr'>POI &lt;40</span> · بديل HRT: <span class='ltr'>Fezolinetant + CBT</span>.", "<b>الصيام (NPO):</b> سوائل صافية <b>2 س</b> · حليب أم <b>4 س</b> · وجبة خفيفة <b>6 س</b> · وجبة دسمة <b>8 س</b>.", "<b>التخدير والطوارئ:</b> <span class='ltr'>SpO₂</span> على <b>660 / 940 nm</b> · نقل دم <b>Hb &lt;7</b> (قلبي <b>&lt;8</b>) · <span class='ltr'>LAST → 20% Intralipid</span> · ارتفاع مفاجئ في <span class='ltr'>ETCO₂ = ROSC</span> · كثرة <span class='ltr'>0.9% NaCl</span> تسبب <b>NAGMA</b> · الـ <span class='ltr'>HES</span> ممنوع بالإنتان."], "days": [{"idx": 0, "date": "2026-12-14", "short": "يوم 1", "subDate": "14 ديس", "title": "اليوم 1 — اليوم الاثنين 14 ديسمبر (يبدأ الآن)", "goal": "فهم نمط 26-27 + أقوى درس نسائية (#41 Fibroids) + أول درس تخدير (#05 Monitoring) بتوقيت واقعي ومريح", "hrs": "4.5 ساعات صافية (حتى 9:35 م)", "items": [{"id": "d1_1", "subj": "rev", "window": "2:50 – 3:30 م", "dur": "40 د", "title": "ابدأ بـ 25 سؤالاً من امتحان ★ 26-27 (15 نسائية + 10 تخدير)", "desc": "توقيت واقعي (~1.5 د/سؤال) لمعرفة نمط 26-27 وقراءة كل سطر (⇄ If asked) دون استعجال.", "links": [["كويز النسائية (★ 26-27) ↗", "obgyn-quiz.html", "ob"], ["كويز التخدير (★ 26-27) ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "prayer", "id": "p0_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d1_2", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "100 د من 110 د", "title": "أعلى درس نسائية في الترتيب (#41 Fibroids · 77 سلايد) + أسئلته", "files": [["#41", "الأورام الحميدة بالرحم (Fibroids)", "Digest", "75 د"]], "desc": "75 دقيقة قراءة هادئة للـ Digest + 25 دقيقة لحلّ ~18 سؤال كويز على Fibroids فوراً (ملفات #01–#08 منجزة مسبقاً ✓).", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p0_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d1_3", "subj": "an", "window": "6:15 – 7:15 م", "dur": "50 د من 60 د", "title": "أول درس تخدير: #05 المراقبة (36 سلايد · Digest)", "files": [["#05", "المراقبة (Monitoring)", "Digest", "45 د"]], "desc": "ملف واحد فقط في هذه الساعة (45 د قراءة مركّزة: أجهزة المراقبة الأربعة، SpO₂ 660/940nm، ETCO₂) + 5 د مراجعة أرقام."}, {"type": "prayer", "id": "p0_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d1_4", "subj": "an", "window": "7:35 – 9:35 م", "dur": "100 د من 120 د", "title": "درس تخدير #06 (Pre-op · 46 سلايد) + حلّ أسئلة #05 و #06", "files": [["#06", "تقييم ما قبل العملية (Pre-op)", "Digest", "55 د"]], "desc": "55 د قراءة Digest (#06: ASA I–VI · NPO 2-4-6-8) ← ثم 45 د لحلّ 18 سؤال كويز + 6 بطاقات شفوي على #05 و #06.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم (لتستيقظ نشيطاً للفجر)", "time": "10:00 م"}]}, {"idx": 1, "date": "2026-12-15", "short": "يوم 2", "subDate": "15 ديس", "title": "اليوم 2 — الثلاثاء 15 ديسمبر", "goal": "أمراض نساء أساسية (#15 AUB · #25 عنق الرحم · #14 PCOS · #22 بطانة مهاجرة) + التخدير (#01 و #04)", "hrs": "~8.5 ساعات صافية (بلا ضغط)", "isBufferDay": false, "items": [{"type": "prayer", "id": "p1_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d2_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "3.5 ساعات قراءة (مع استراحتين)", "title": "قراءة 4 ملفات Digest متوسطة الحجم في النسائية (163 سلايد مجموعاً)", "files": [["#15", "النزف الرحمي (AUB)", "Digest", "50 د"], ["#25", "آفات عنق الرحم (HPV/CIN)", "Digest", "40 د"], ["#14", "تكيس المبايض (PCOS)", "Digest", "40 د"], ["#22", "بطانة الرحم المهاجرة", "Digest", "55 د"]], "desc": "مجموع القراءة الصافية 185 د + 20 د استراحة وتلخيص سريع داخل 5.5 ساعات صباحية — توقيت مريح جداً."}, {"type": "prayer", "id": "p1_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d2_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "80 د من 90 د", "title": "حلّ ~55 سؤال كويز على دروس الصباح الأربعة", "desc": "1.5 دقيقة لكل سؤال مع قراءة صف (Your pick) وسطـر (⇄ If asked) بهدوء.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p1_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d2_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "95 د من 110 د", "title": "حلّ ~30 حالة شفوي على نفس الدروس (بصوت عالٍ)", "desc": "3 دقائق لكل حالة: جملة Say First + تفعيل الكلمات المفتاحية (Wordkeys).", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p1_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d2_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "55 د من 60 د", "title": "درس تخدير واحد فقط: #01 أساسيات التخدير العام والموضعي (49 سلايد)", "files": [["#01", "أساسيات التخدير العام والموضعي", "Digest", "55 د"]], "desc": "ملف واحد كامل في هذه الساعة (الأركان الأربعة للتخدير + فرق Spinal و Epidural)."}, {"type": "prayer", "id": "p1_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d2_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "105 د من 120 د", "title": "درس #04 الطريق الهوائي (57 سلايد) + حلّ أسئلة #01 و #04", "files": [["#04", "الطريق الهوائي (Airway)", "Digest", "60 د"]], "desc": "60 د قراءة Digest (#04: Mallampati · Cormack-Lehane · LMA · ETT) ← ثم 45 د لحلّ 18 سؤال كويز + 6 شفوي.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 2, "date": "2026-12-16", "short": "يوم 3", "subDate": "16 ديس", "title": "اليوم 3 — الأربعاء 16 ديسمبر", "goal": "الالتهابات والغدد والأورام النسائية (#18 · #16 · #40 · #37 · #17) + التخدير (#08 الإنعاش و #09 الأدوية)", "hrs": "~8.5 ساعات صافية", "isBufferDay": false, "items": [{"type": "prayer", "id": "p2_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d3_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "3.5 ساعات قراءة (مع استراحتين)", "title": "4 ملفات Digest قصيرة/متوسطة + ملف #17 الضخم بـ IMP سريع", "files": [["#18", "التهاب الحوض (PID)", "Digest", "35 د"], ["#16", "الشعرانية (Hirsutism)", "Digest", "45 د"], ["#40", "سن اليأس (HRT)", "Digest", "30 د"], ["#37", "أورام المبيض والأنبوب", "Digest", "55 د"], ["#17", "الأمراض الجنسية (74 سلايد)", "IMP", "30 د"]], "desc": "مجموع القراءة 195 د + 15 د مراجعة أخطاء يوم 2. لاحظ أن #17 (74 سلايد) نأخذه بـ IMP سريع لتوفير ساعة كاملة!"}, {"type": "prayer", "id": "p2_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d3_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "80 د من 90 د", "title": "حلّ ~55 سؤال كويز على دروس الصباح الخمسة", "desc": "ثبّت واسمات المبيض، أسباب الشعرانية، موانع HRT، وقرحة الزهري.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p2_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d3_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "95 د من 110 د", "title": "حلّ ~30 حالة شفوي على نفس المواضيع الخمسة", "desc": "ركز على حالات سن اليأس (Fezolinetant) وأورام المبيض و PID.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p2_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d3_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "55 د من 60 د", "title": "درس تخدير واحد فقط: #08 الإنعاش القلبي ACLS/PALS (51 سلايد)", "files": [["#08", "الإنعاش (ACLS/PALS)", "Digest", "55 د"]], "desc": "ملف واحد في هذه الساعة (معدل وعمق الضغطات · خوارزمية VF · H's & T's · ROSC)."}, {"type": "prayer", "id": "p2_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d3_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "100 د من 120 د", "title": "درس #09 أدوية التخدير (35 سلايد) + حلّ أسئلة #08 و #09", "files": [["#09", "أدوية التخدير والمرخيات", "Digest", "45 د"]], "desc": "45 د Digest (#09: Propofol · Ketamine · المرخيات و Sugammadex) ← ثم 55 د لحلّ 22 سؤال كويز + 7 شفوي.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 3, "date": "2026-12-17", "short": "يوم 4", "subDate": "17 ديس", "title": "اليوم 4 — الخميس 17 ديسمبر", "goal": "جوهر التوليد (ملفات قصيرة وعالية الوزن: #45 · #31 · #35 · #29 · #38 · #10) + التخدير (#19 · #10 · #18)", "hrs": "~8.5 ساعات صافية", "isBufferDay": false, "items": [{"type": "prayer", "id": "p3_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d4_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "3.5 ساعات قراءة (مع استراحتين)", "title": "قراءة 6 ملفات توليد قصيرة وعالية جداً بالامتحان (164 سلايد مجموعاً!)", "files": [["#45", "الإسقاط المتكرر (25 سل)", "Digest", "30 د"], ["#31", "نزوف الحمل والولادة (15 سل)", "Digest", "25 د"], ["#35", "سكري الحمل GDM (29 سل)", "Digest", "35 د"], ["#29", "تسمم الحمل PE/HELLP (19 سل)", "Digest", "30 د"], ["#38", "الحمل العنقودي GTD (23 سل)", "Digest", "30 د"], ["#10", "أخماج TORCH (43 سل)", "Digest", "45 د"]], "desc": "هذه الـ 6 ملفات قصيرة جداً لكنها تحمل قلب أسئلة التوليد (مجموع القراءة 195 د + 20 د مراجعة أخطاء يوم 3)."}, {"type": "prayer", "id": "p3_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d4_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "80 د من 90 د", "title": "حلّ ~55 سؤال كويز على دروس التوليد الستة", "desc": "تثبيت حدود PE (34 vs 37)، تشخيص GDM، الوهن الرحمي، والمول الكامل والجزئي.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p3_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d4_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "95 د من 110 د", "title": "حلّ ~30 حالة شفوي توليد (HELLP · GDM · PPH · GTD)", "desc": "أهم حالات الشفوي على الإطلاق — درّب لسانك عليها بصوت عالٍ.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p3_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d4_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "55 د من 60 د", "title": "درسا تخدير قصيران: #19 القصور التنفسي (22 سل) + #18 التهوية (20 سل)", "files": [["#19", "القصور التنفسي (22 سل)", "Digest", "28 د"], ["#18", "التهوية الآلية (20 سل)", "Digest", "27 د"]], "desc": "مجموعهما 42 سلايد فقط — مناسبان تماماً لساعة واحدة مركّزة!"}, {"type": "prayer", "id": "p3_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d4_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "100 د من 120 د", "title": "درس #10 التخدير الموضعي LAST (30 سل) + حلّ أسئلة #19 و #18 و #10", "files": [["#10", "التخدير الموضعي (30 سل)", "Digest", "35 د"]], "desc": "35 د Digest (#10: قاعدة Two-i · Intralipid 20%) ← ثم 65 د لحلّ 25 سؤال كويز + 9 بطاقات شفوي.", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"], ["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 4, "date": "2026-12-18", "short": "يوم 5", "subDate": "18 ديس", "title": "اليوم 5 — الجمعة 18 ديسمبر", "goal": "بقية دروس النسائية المتوسطة والضخمة (بذكاء Digest/IMP) + إنهاء كل مادة التخدير 100% ✓", "hrs": "~8 ساعات صافية (مع صلاة الجمعة)", "isBufferDay": false, "items": [{"type": "prayer", "id": "p4_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d5_1", "subj": "ob", "window": "7:30 ص – 12:20 م", "dur": "3.2 ساعات قراءة (قبل الجمعة)", "title": "3 ملفات قصيرة (Digest) + 3 ملفات ضخمة جداً (IMP سريع لتوفير 4 ساعات!)", "files": [["#12", "البطن الحاد (21 سل)", "Digest", "25 د"], ["#27", "سرطان بطانة الرحم (21 سل)", "Digest", "25 د"], ["#34", "عدم توافق Rh (28 سل)", "Digest", "35 د"], ["#20", "الأمراض الجهازية (96 سل!)", "IMP", "25 د"], ["#09", "الولادة المبكرة PPROM (91 سل!)", "IMP", "30 د"], ["#19", "العقم ART (84 سل!)", "IMP", "25 د"]], "desc": "مجموع القراءة 165 د + 30 د استراحة ومراجعة أخطاء يوم 4 — توفير ضخم بدون أي نقص امتحاني!"}, {"type": "prayer", "id": "p4_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d5_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "80 د من 90 د", "title": "حلّ ~55 سؤال كويز على الدروس الستة", "desc": "ركّز على التواء المبيض، MCA-PSV في Rh، تدبير PPROM، وسرطان بطانة الرحم.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p4_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d5_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "95 د من 110 د", "title": "حلّ ~30 حالة شفوي على هذه الدروس + حالات ★ 26-27 المتبقية", "desc": "انهِ كل حالات ★ 26-27 الشفوي للنسائية (23 حالة) بحلول هذا الوقت.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p4_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d5_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "55 د من 60 د", "title": "ملفا التخدير الأخيران (Tier 1): #07 السوائل (27 سل) + #03 غازات الدم ABG", "files": [["#07", "السوائل والشوارد (27 سل)", "Digest", "35 د"], ["#03", "غازات الدم ABG (27 سل)", "IMP", "20 د"]], "desc": "توازن واقعي لساعة واحدة: Crystalloids vs Colloids، 0.9% NaCl NAGMA، وفجوة الأنيونات."}, {"type": "prayer", "id": "p4_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d5_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "105 د من 120 د", "title": "نقل الدم #12 (Digest) + ختام التخدير الكامل (126/126 كويز ✓)", "files": [["#12", "نقل الدم (50 سل)", "Digest", "55 د"]], "desc": "55 د Digest (#12: Hb 7/8 · تفاعلات النقل) ← ثم 50 د لحلّ آخر 33 سؤال كويز تخدير (126/126 ✓)!", "links": [["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 5, "date": "2026-12-19", "short": "يوم 6", "subDate": "19 ديس", "title": "اليوم 6 — السبت 19 ديسمبر", "goal": "إغلاق ملفات التخدير المساندة + 12 صورة أجهزة (45/45 ✓) + مسح Tier 2 نسائية وإنهاء كل كويز النسائية (579/579 ✓)", "hrs": "~8 ساعات صافية", "isBufferDay": false, "items": [{"type": "prayer", "id": "p5_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d6_1", "subj": "ob", "window": "7:30 ص – 1:00 م", "dur": "3.5 ساعات (مع استراحتين)", "title": "مسح IMP سريع لآخر الدروس المساندة (6 ملفات صغيرة) + 80 سؤال كويز متبقٍ", "files": [["#13", "آفات الفرج (Lichen/dVIN)", "IMP", "20 د"], ["#43", "السلس البولي (UI)", "IMP", "15 د"], ["#26", "سرطان عنق الرحم", "IMP", "18 د"], ["#11", "تقييم الجنين NST/CTG", "IMP", "15 د"], ["#28", "السائل الأمنيوسي", "IMP", "15 د"], ["#21", "الألم الحوضي المزمن", "IMP", "15 د"]], "desc": "98 د لقراءة الـ 6 ملفات IMP ← ثم 112 د لحلّ ~75 سؤال كويز متبقٍ.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p5_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d6_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "80 د من 90 د", "title": "حلّ آخر ~55 سؤال متبقٍ في كويز النسائية (إغلاق 579/579 ✓)", "desc": "صفّي كل الأسئلة غير المحلولة في (Final 25-26 · Midterm 25-26 · Q-Bank).", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p5_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d6_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "95 د من 110 د", "title": "إكمال حالات شفوي النسائية 25-26 (~30 حالة بصوت عالٍ)", "desc": "استخدم وضع Memory 30s للحالات المألوفة و Full للحالات الجديدة.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p5_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d6_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "50 د من 60 د", "title": "آخر 3 ملفات تخدير مساندة (IMP سريع فقط): موت الدماغ · الإنتان · الصدمة", "files": [["#13", "موت الدماغ", "IMP", "15 د"], ["#11", "الإنتان (Sepsis)", "IMP", "18 د"], ["#16", "الصدمة (Shock)", "IMP", "17 د"]], "desc": "50 دقيقة كافية جداً — أسئلتها كلها كتابية (0 شفوي) ومغطاة بالكويز!"}, {"type": "prayer", "id": "p5_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d6_5", "subj": "an", "window": "7:35 – 9:35 م", "dur": "90 د من 120 د", "title": "صور أجهزة التخدير الـ 12 + إنهاء كل شفوي التخدير (45/45 ✓) + أخطاء التخدير", "desc": "45 د لآخر بطاقات الشفوي وصور الأجهزة والشاشة + 45 د لإعادة حلّ كل أخطاء كويز التخدير.", "links": [["شفوي التخدير (الأجهزة) ↗", "anesthesiology-oral.html", "an"], ["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 6, "date": "2026-12-20", "short": "يوم 7", "subDate": "20 ديس", "title": "اليوم 7 — الأحد 20 ديسمبر (يوم المرونة + تصفير الأخطاء)", "goal": "إنجاز أي مهمة مؤجلة من الأيام 1–6 + تصفير كل أخطاء كويز النسائية والتخدير", "hrs": "~7.5 ساعات صافية", "isBufferDay": true, "items": [{"type": "prayer", "id": "p6_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d7_1", "subj": "rev", "window": "7:30 ص – 1:00 م", "dur": "3.5 ساعات مرنة", "noDefer": true, "title": "مساحة مرونة (Buffer) + تنزيل ملف الأخطاء PDF للنسائية وتصفيره", "desc": "أنجز أولاً أي مهمة مؤجلة في الصندوق الأصفر بالأسفل ← ثم نزّل (Download Mistakes PDF) في كويز النسائية وأعد حلّ كل الأخطاء.", "links": [["كويز النسائية (الأخطاء) ↗", "obgyn-quiz.html", "ob"]]}, {"type": "prayer", "id": "p6_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d7_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "80 د من 90 د", "noDefer": true, "title": "مراجعة أضعف 2–3 ملفات نسائية ظهرت فيها أخطاؤك صباحاً فقط", "desc": "لا تراجع ما تعرفه! افتح فقط الـ Digest أو الـ IMP للموضوعين اللذين أخطأت فيهما أكثر."}, {"type": "prayer", "id": "p6_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d7_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "95 د من 110 د", "noDefer": true, "title": "قراءة سريعة (Cram Sheet) لبقية بنك شفوي النسائية (~90 حالة سريعة)", "desc": "تصفّح الـ Say First + الكلمات المفتاحية فقط لتغطية كل الـ 247 حالة دون إرهاق.", "links": [["شفوي النسائية (Cram Sheet) ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p6_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d7_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "50 د من 60 د", "noDefer": true, "title": "مراجعة أخطاء التخدير + وضع Cloze للأرقام في شفوي التخدير", "desc": "ثبّت ASA · GCS · NPO · 660/940nm · Hb 7/8 · Intralipid.", "links": [["شفوي التخدير (Cloze) ↗", "anesthesiology-oral.html", "an"]]}, {"type": "prayer", "id": "p6_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d7_5", "subj": "rev", "window": "7:35 – 9:20 م", "dur": "95 د من 105 د", "noDefer": true, "title": "محاكاة سريعة لامتحان Final 25-26 نسائية (61 سؤالاً)", "desc": "اختبار سرعة وثقة بوقت حقيقي.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"]]}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 7, "date": "2026-12-21", "short": "يوم 8", "subDate": "21 ديس", "title": "اليوم 8 — الاثنين 21 ديسمبر (محاكاة شاملة كتابي + شفوي)", "goal": "امتحان تجريبي كامل للمادتين + بروفة شفوي كاملة", "hrs": "~7.5 ساعات صافية", "isBufferDay": false, "items": [{"type": "prayer", "id": "p7_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d8_1", "subj": "rev", "window": "7:30 ص – 1:00 م", "dur": "3.5 ساعات (مع استراحتين)", "noDefer": true, "title": "محاكاة كتابي: ★ 26-27 كاملة + 60 سؤال نسائية صعب + 50 سؤال تخدير", "desc": "150 سؤالاً بوقت محدد (~1.3 د/سؤال) مع مراجعة فورية لكل خطأ متبقٍ.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"], ["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "prayer", "id": "p7_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d8_2", "subj": "ob", "window": "2:00 – 3:30 م", "dur": "80 د من 90 د", "noDefer": true, "title": "بروفة شفوي النسائية: حالات ★ 26-27 (23 حالة · Memory 30s)", "desc": "تأكد أن كل حالة من الـ 23 تبدأ فيها بـ Say First بثقة تامة.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p7_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d8_3", "subj": "ob", "window": "3:50 – 5:40 م", "dur": "90 د من 110 د", "noDefer": true, "title": "بروفة شفوي النسائية: أصعب 30 حالة في 25-26 والبنك", "desc": "ركّز فقط على الحالات التي قيّمتها Again أو Hard.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p7_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d8_4", "subj": "an", "window": "6:15 – 7:15 م", "dur": "55 د من 60 د", "noDefer": true, "title": "بروفة شفوي التخدير: كل الـ 12 صورة أجهزة + أهم 15 بطاقة نظرية", "desc": "سرعة استرجاع للأجهزة والأرقام.", "links": [["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "prayer", "id": "p7_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d8_5", "subj": "rev", "window": "7:35 – 9:15 م", "dur": "85 د من 100 د", "noDefer": true, "title": "تصدير وقراءة ملف الأخطاء PDF النهائي للمادتين", "desc": "تصفية آخر 10–15 نقطة ما زالت تُخطئ فيها."}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}, {"idx": 8, "date": "2026-12-22", "short": "يوم 9", "subDate": "22 ديس", "title": "اليوم 9 — الثلاثاء 22 ديسمبر (ليلة الامتحان — هادئة جداً)", "goal": "ممنوع فتح أي ملف جديد · تثبيت خفيف لملف الأخطاء والأرقام + نوم مبكر قبل 10:00 م", "hrs": "~4.5 ساعات خفيفة فقط", "isBufferDay": false, "items": [{"type": "prayer", "id": "p8_fajr", "label": "صلاة الفجر + أذكار الصباح وإفطار خفيف", "time": "6:45 – 7:30 ص"}, {"id": "d9_1", "subj": "rev", "window": "8:00 ص – 11:00 ص", "dur": "ساعتان ونصف خفيفتان", "noDefer": true, "title": "قراءة هادئة لملفات الأخطاء PDF + إعادة سريعة لـ 40 سؤال ★ 26-27", "desc": "ستشعر بثقة عالية جداً الآن — لا تفتح أي ملف جديد.", "links": [["كويز النسائية ↗", "obgyn-quiz.html", "ob"], ["كويز التخدير ↗", "anesthesiology-quiz.html", "an"]]}, {"type": "prayer", "id": "p8_dhuhr", "label": "صلاة الظهر + غداء وقيلولة/استراحة", "time": "1:00 – 2:00 م"}, {"id": "d9_2", "subj": "an", "window": "2:00 – 3:00 م", "dur": "50 د من 60 د", "noDefer": true, "title": "نظرة أخيرة على Cram Sheet التخدير + الـ 12 جهازاً", "desc": "50 دقيقة هادئة تثبّت بها العلامة الكاملة في شفوي التخدير.", "links": [["شفوي التخدير ↗", "anesthesiology-oral.html", "an"]]}, {"type": "prayer", "id": "p8_asr", "label": "صلاة العصر + استراحة 15 دقيقة", "time": "3:30 – 3:50 م"}, {"id": "d9_3", "subj": "ob", "window": "3:50 – 5:00 م", "dur": "60 د من 70 د", "noDefer": true, "title": "نظرة أخيرة على Cram Sheet النسائية (حالات 26-27 فقط)", "desc": "قراءة الكلمات المفتاحية فقط دون إجهاد.", "links": [["شفوي النسائية ↗", "obgyn-oral.html", "ob"]]}, {"type": "prayer", "id": "p8_maghrib", "label": "صلاة المغرب + عشاء واستراحة", "time": "5:40 – 6:15 م"}, {"id": "d9_4", "subj": "rev", "window": "6:15 – 6:45 م", "dur": "30 د", "noDefer": true, "title": "قراءة ورقة (أرقام ليلة الامتحان) بالأعلى + تجهيز أغراض الغد", "desc": "الهوية، الأقلام، وكل ما يلزم للامتحان."}, {"type": "prayer", "id": "p8_isha", "label": "صلاة العشاء + استراحة قصيرة", "time": "7:15 – 7:35 م"}, {"id": "d9_5", "subj": "rev", "window": "7:35 – 9:30 م", "dur": "راحة تامة", "noDefer": true, "title": "إغلاق الدراسة تماماً · عشاء هادئ · دعاء · نوم قبل 10:00 م", "desc": "توكل على الله — النوم الجيد ليلة 23 ديسمبر هو أفضل مراجعة أخيرة!"}, {"type": "sleep", "label": "إغلاق المذاكرة والاستعداد للنوم", "time": "10:00 م"}]}]};
 
 (function () {
   const CFG = window.HN_EXAMPLAN;
   const PLAN = CFG.days || [];
-  const KEY = CFG.storageKey || 'hnody_examplan_v2';
+  const KEY = CFG.storageKey || 'hnody_examplan_v4';
 
   document.getElementById('appsGrid').innerHTML = (CFG.apps || []).map(a =>
     '<a class="app-tile ' + a.cls + '" href="' + a.url + '" target="_blank"><b>' + a.name + '</b><span>' + a.meta + '</span></a>'
@@ -553,7 +562,7 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
     return hitMd >= 0 ? hitMd : 0;
   }
 
-  let st = { tasks: {}, files: {}, prayers: {}, notes: {}, currentDay: detectDay(), showAll: false, openPanel: '', theme: 'light', timerSecs: 25 * 60 };
+  let st = { tasks: {}, files: {}, prayers: {}, deferred: {}, notes: {}, currentDay: detectDay(), showAll: false, openPanel: '', theme: 'light', timerSecs: 25 * 60 };
   try {
     const raw = JSON.parse(localStorage.getItem(KEY) || 'null');
     if (raw && typeof raw === 'object') {
@@ -561,6 +570,7 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
       st.tasks = st.tasks || {};
       st.files = st.files || {};
       st.prayers = st.prayers || {};
+      st.deferred = st.deferred || {};
       st.notes = st.notes || {};
       if (typeof st.currentDay !== 'number' || st.currentDay < 0 || st.currentDay >= PLAN.length) st.currentDay = detectDay();
     }
@@ -579,6 +589,54 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
 
   function badgeTxt(s) {
     return s === 'ob' ? 'نسائية' : (s === 'an' ? 'تخدير' : 'مراجعة');
+  }
+
+  function findTaskById(tid) {
+    for (const d of PLAN) {
+      for (const it of (d.items || [])) {
+        if (!it.type && it.id === tid) return it;
+      }
+    }
+    return null;
+  }
+
+  function renderTaskHtml(t, isInBuffer) {
+    const isDone = !!st.tasks[t.id];
+    const isDef = !isInBuffer && !!st.deferred[t.id];
+    const filesHtml = (t.files && t.files.length)
+      ? '<div class="chips">' + t.files.map((f, fi) => {
+          const fkey = t.id + '_f' + fi;
+          const fDone = isDone || !!st.files[fkey];
+          const isDeep = f[2] === 'Digest';
+          return '<button type="button" class="chip ' + (t.subj === 'an' ? 'an' : '') + (fDone ? ' chip-done' : '') + '" data-fkey="' + fkey + '" data-tid="' + t.id + '" data-fcount="' + t.files.length + '">' +
+            '<span>' + (fDone ? '✓' : '○') + '</span>' +
+            '<span class="num">' + f[0] + '</span> ' + f[1] +
+            ' <span class="mode ' + (isDeep ? 'deep' : '') + '">' + (isDeep ? 'Digest' : 'IMP') + '</span>' +
+            (f[3] ? ' <span class="est">' + f[3] + '</span>' : '') +
+          '</button>';
+        }).join('') + '</div>'
+      : '';
+
+    const links = (t.links && t.links.length)
+      ? t.links.map(l => '<a class="go-link ' + l[2] + '" href="' + l[1] + '" target="_blank">' + l[0] + '</a>').join('')
+      : '';
+    const defBtn = (!isDone && !t.noDefer)
+      ? '<button type="button" class="defer-btn" data-def="' + t.id + '">' + (isDef ? '↩ أرجعها لليوم' : (isInBuffer ? '↩ أرجعها ليومها' : 'أجّل لوقت المرونة ↷')) + '</button>'
+      : '';
+    const footerHtml = (links || defBtn) ? '<div class="t-links">' + links + defBtn + '</div>' : '';
+
+    return '<div class="task' + (isDone ? ' done' : '') + (isDef ? ' deferred' : '') + '">' +
+      '<div class="task-row" data-tid="' + t.id + '">' +
+        '<span class="chk">' + (isDone ? '✓' : '') + '</span>' +
+        '<div class="t-content">' +
+          '<div class="t-meta"><span class="badge ' + t.subj + '">' + badgeTxt(t.subj) + '</span><span class="t-dur">🕒 ' + t.window + ' · ' + t.dur + (isDef ? ' · مؤجلة للمرونة' : '') + '</span></div>' +
+          '<div class="t-title">' + t.title + '</div>' +
+          (t.desc ? '<div class="t-desc">' + t.desc + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      filesHtml +
+      footerHtml +
+    '</div>';
   }
 
   function renderDayCard(d) {
@@ -601,37 +659,18 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
         html += '<div class="pray-bar sleep-bar"><span>🌙 ' + it.label + '</span><span class="p-time">' + it.time + '</span></div>';
         return;
       }
-      const t = it;
-      const isDone = !!st.tasks[t.id];
-      const filesHtml = (t.files && t.files.length)
-        ? '<div class="chips">' + t.files.map((f, fi) => {
-            const fkey = t.id + '_f' + fi;
-            const fDone = isDone || !!st.files[fkey];
-            const isDeep = f[2] === 'Digest';
-            return '<button type="button" class="chip ' + (t.subj === 'an' ? 'an' : '') + (fDone ? ' chip-done' : '') + '" data-fkey="' + fkey + '" data-tid="' + t.id + '" data-fcount="' + t.files.length + '">' +
-              '<span>' + (fDone ? '✓' : '○') + '</span>' +
-              '<span class="num">' + f[0] + '</span> ' + f[1] +
-              ' <span class="mode ' + (isDeep ? 'deep' : '') + '">' + (isDeep ? 'ملخص Digest' : 'IMP سريع') + '</span>' +
-            '</button>';
-          }).join('') + '</div>'
-        : '';
-      const linksHtml = (t.links && t.links.length)
-        ? '<div class="t-links">' + t.links.map(l => '<a class="go-link ' + l[2] + '" href="' + l[1] + '" target="_blank">' + l[0] + '</a>').join('') + '</div>'
-        : '';
-
-      html += '<div class="task' + (isDone ? ' done' : '') + '">' +
-        '<div class="task-row" data-tid="' + t.id + '">' +
-          '<span class="chk">' + (isDone ? '✓' : '') + '</span>' +
-          '<div class="t-content">' +
-            '<div class="t-meta"><span class="badge ' + t.subj + '">' + badgeTxt(t.subj) + '</span><span class="t-dur">🕒 ' + t.window + ' · ' + t.dur + '</span></div>' +
-            '<div class="t-title">' + t.title + '</div>' +
-            (t.desc ? '<div class="t-desc">' + t.desc + '</div>' : '') +
-          '</div>' +
-        '</div>' +
-        filesHtml +
-        linksHtml +
-      '</div>';
+      html += renderTaskHtml(it, false);
     });
+
+    // On Buffer Day (Day 7, idx=6), automatically collect any deferred tasks from Days 1-6!
+    if (d.isBufferDay) {
+      const defIds = Object.keys(st.deferred).filter(k => st.deferred[k] && !st.tasks[k]);
+      if (defIds.length) {
+        html += '<div class="deferred-box"><b>📌 المهام التي أجّلتها من الأيام السابقة (' + defIds.length + '):</b>' +
+          defIds.map(id => { const t = findTaskById(id); return t ? renderTaskHtml(t, true) : ''; }).join('') +
+        '</div>';
+      }
+    }
 
     const noteVal = (st.notes[d.idx] || '').replace(/</g, '&lt;');
     html += '<textarea class="day-note" data-didx="' + d.idx + '" placeholder="ملاحظة سريعة لـ ' + d.short + ' (تُحفظ تلقائياً أثناء الكتابة)...">' + noteVal + '</textarea>';
@@ -660,7 +699,7 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
       (d.items || []).filter(x => !x.type).forEach(t => {
         total++;
         if (st.tasks[t.id]) done++;
-        else if (!nextTask) { nextTask = t; nextDayIdx = di; }
+        else if (!nextTask && !st.deferred[t.id]) { nextTask = t; nextDayIdx = di; }
       });
     });
 
@@ -721,6 +760,18 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
       row.addEventListener('click', () => {
         const id = row.dataset.tid;
         st.tasks[id] = !st.tasks[id];
+        if (st.tasks[id]) delete st.deferred[id];
+        saveNow();
+        render();
+      });
+    });
+
+    mount.querySelectorAll('.defer-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = btn.dataset.def;
+        st.deferred[id] = !st.deferred[id];
+        if (!st.deferred[id]) delete st.deferred[id];
         saveNow();
         render();
       });
@@ -752,7 +803,7 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
           for (let i = 0; i < fcount; i++) {
             if (!st.files[tid + '_f' + i]) { allFiles = false; break; }
           }
-          if (allFiles) st.tasks[tid] = true;
+          if (allFiles) { st.tasks[tid] = true; delete st.deferred[tid]; }
         }
         saveNow();
         render();
@@ -833,7 +884,7 @@ window.HN_EXAMPLAN = {"storageKey": "hnody_y4_examplan_fullday_v3", "apps": [{"c
 
   document.getElementById('resetBtn').addEventListener('click', () => {
     if (confirm('مسح جميع علامات الإنجاز والملاحظات؟')) {
-      st.tasks = {}; st.files = {}; st.prayers = {}; st.notes = {}; st.timerSecs = 25 * 60; secs = 25 * 60;
+      st.tasks = {}; st.files = {}; st.prayers = {}; st.deferred = {}; st.notes = {}; st.timerSecs = 25 * 60; secs = 25 * 60;
       saveNow(); paintTimer(); render();
     }
   });
