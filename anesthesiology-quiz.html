@@ -4743,6 +4743,48 @@ html body[data-screen="work"] main.app #stage .card{display:block!important}
   background:color-mix(in srgb,var(--accent-tint) 45%,var(--surface,#fff));border:0!important}
 #reveal .mem-hook>.mem-hook-tag{display:block!important;margin:0 0 4px!important;width:auto!important}
 #reveal .chunks-head{margin-top:24px}
+/* v8 oral: mark, don't paint. Bold carries the key words; no yellow pills on every number, no underline on every keyword */
+#reveal b.num{background:none!important;padding:0!important;border-radius:0!important;font-weight:700}
+/* v8 oral: full-width answers. The tick box sits beside the part's question; the answer runs under both, edge to edge */
+#reveal ol.o17-subqa{padding-left:0!important;margin-left:0!important}
+#reveal li.o17-sq-row{display:grid!important;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:start;padding-left:0!important;margin-left:0!important}
+#reveal li.o17-sq-row>.mem-chunk-cb{grid-column:1;grid-row:1;margin:3px 0 0!important;position:static!important}
+#reveal li.o17-sq-row>.o17-sq-body{display:contents!important}
+#reveal li.o17-sq-row .o17-sq-q{grid-column:2;grid-row:1;margin:0!important;padding:0!important}
+#reveal li.o17-sq-row .o17-sq-a{grid-column:1 / -1;grid-row:2;margin:6px 0 0!important;padding:0!important}
+#reveal ul.mem-chunks,#reveal ol.mem-chunks{padding-left:0!important;margin-left:0!important}
+#reveal li.mem-chunk,#reveal ol.mem-chunks>li{display:block!important;padding-left:0!important;margin-left:0!important}
+#reveal li.mem-chunk>.mem-chunk-cb,#reveal ol.mem-chunks>li>.mem-chunk-cb{float:left;margin:4px 10px 0 0!important;position:static!important}
+#reveal li.mem-chunk>.mem-chunk-body,#reveal ol.mem-chunks>li>.mem-chunk-body{display:block!important;margin:0!important;padding:0!important}
+/* v8 oral: no box inside the card. The answer sits straight on the card, separated by space and one thin line */
+#stage section.reveal,#stage section#reveal{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;
+  padding:20px 0 0!important;margin-top:20px!important;border-top:1px solid var(--line-faint)!important}
+#stage section.reveal::before,#stage section.reveal::after{display:none!important}
+#stage section.reveal .ans-wrap{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important}
+#reveal .ans-tools>.hn-test{background:var(--accent-tint,#f3ece9)!important;color:var(--accent-deep)!important;border-radius:10px!important;font-weight:700!important;border:0!important}
+#reveal .ans-tools>.hn-test.is-on{background:var(--ink,#1a1a1a)!important;color:var(--paper,#fff)!important}
+/* v8 both apps: no inner box and no vertical rules. Blocks are told apart by their coloured label and by space */
+#stage .feedback{background:transparent!important;border:0!important;border-top:1px solid var(--line-faint)!important;border-radius:0!important;
+  box-shadow:none!important;padding:16px 0 0!important;margin-top:16px!important}
+#stage .feedback::before,#stage .feedback::after{display:none!important}
+#stage .why-rule,#stage .hn-mine,#stage .trap,#stage .note.trap,#stage .say-first-box,#stage .og-pivot-box,#stage .mem-hook,#stage p.idea,#stage .work,#stage .steps-block{
+  border-left:0!important;border-right:0!important;padding-left:0!important;padding-right:0!important;background:transparent!important;box-shadow:none!important}
+#stage .remember{border:0!important;border-radius:12px!important;padding:12px 14px!important}
+#stage .why-rule>.why-lab,#stage .hn-mine>.why-lab,#stage .say-first-box>.say-first-tag{display:block;margin-bottom:4px}
+#stage .hn-mine>.why-lab{color:var(--bad,#8C1228)!important}
+#stage table.cmp tr,#stage table.cmp td,#stage table.cmp th{border-left:0!important;border-right:0!important}
+@media (max-width:599px){#stage table.cmp tr{border:0!important;background:color-mix(in srgb,var(--accent-tint) 45%,var(--surface,#fff));border-radius:12px}}
+/* v8 oral: small round ticks instead of square boxes, and tighter parts */
+#reveal input.mem-chunk-cb{-webkit-appearance:none;appearance:none;width:20px!important;height:20px!important;min-width:20px;margin:2px 0 0!important;border:0!important;
+  border-radius:50%!important;background:color-mix(in srgb,var(--ink,#1a1a1a) 7%,transparent)!important;display:inline-grid;place-items:center;cursor:pointer;flex:none}
+#reveal input.mem-chunk-cb::before{content:"\2713";font:800 12px/1 var(--font);color:color-mix(in srgb,var(--ink,#1a1a1a) 30%,transparent)}
+#reveal input.mem-chunk-cb:checked{background:var(--good,#15803D)!important}
+#reveal input.mem-chunk-cb:checked::before{color:#fff}
+#reveal input.mem-chunk-cb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#reveal li.o17-sq-row{padding:12px 0!important;column-gap:8px!important}
+#reveal li.o17-sq-row .o17-sq-a{margin-top:4px!important}
+#reveal li.mem-chunk{padding:8px 0!important}
+#reveal mark.kw{background:none!important;text-decoration:none!important;color:inherit!important;font-weight:700}
 </style>
 </head>
 <body data-screen="setup">
