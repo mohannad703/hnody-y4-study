@@ -8,45 +8,40 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-  :root { --bg:#FCFCFA; --card:#FFFFFF; --ink:#1F1A17; --ink2:#5A534C; --line:#E5E0D8; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg:#141518; --card:#1D1F24; --ink:#F2EFEA; --ink2:#A8A29A; --line:#2E3138; }
-  }
+  :root { color-scheme:light; --bg:#FCFCFA; --card:#FFFFFF; --ink:#1F1A17; --ink2:#5A534C; --line:#E5E0D8; }
   * { box-sizing:border-box; }
-  body { margin:0; font-family:'Source Serif 4',Georgia,serif; background:var(--bg); color:var(--ink); line-height:1.52; }
-  body::before { content:""; position:fixed; top:0; left:0; right:0; height:5px; background:linear-gradient(115deg, #D44324 0%, #5C6B8A 100%); z-index:99; }
+  body { margin:0; font-family:'Source Serif 4',Georgia,serif; background:var(--bg); color:var(--ink); line-height:1.54; -webkit-font-smoothing:antialiased; }
+  body::before { content:""; position:fixed; top:0; left:0; right:0; height:4px; background:linear-gradient(115deg, #D44324 0%, #5C6B8A 100%); z-index:99; }
   h1,h2,.kicker,.badge,.cnt,.pill,.cta,footer { font-family:'Cairo',system-ui,sans-serif; }
-  main { max-width:960px; margin:0 auto; padding:36px 20px 64px; }
-  header { text-align:center; margin-bottom:32px; }
-  .bism { font-family:'Cairo',sans-serif; font-weight:700; font-size:1.15rem; color:var(--ink2); margin-bottom:6px; direction:rtl; }
-  .kicker { display:inline-block; font-size:.76rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; padding:4px 12px; border-radius:999px; border:1.5px solid var(--line); color:var(--ink2); margin-bottom:10px; }
-  h1 { margin:0 0 8px; font-size:clamp(1.65rem,3vw,2.25rem); letter-spacing:-.02em; background:linear-gradient(115deg, #D44324 0%, #5C6B8A 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-  header p { margin:0; color:var(--ink2); max-width:62ch; margin-inline:auto; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:18px; }
-  .card { display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit; background:var(--card); border:1.5px solid var(--line); border-top:4px solid var(--c); border-radius:16px; padding:20px 22px; transition:transform .14s, box-shadow .14s, border-color .14s; }
-  .card:hover { transform:translateY(-2px); box-shadow:0 10px 24px rgba(0,0,0,.08); border-color:var(--c); }
-  .top { display:flex; align-items:center; justify-content:space-between; }
-  .badge { font-size:.72rem; font-weight:800; letter-spacing:.06em; padding:3px 9px; border-radius:999px; background:var(--c); color:#fff; }
-  .cnt { font-size:.82rem; font-weight:700; color:var(--ink2); }
-  h2 { margin:2px 0 0; font-size:1.25rem; }
-  .sub { margin:0; font-size:.9rem; color:var(--ink2); }
-  .pills { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
-  .pill { font-size:.74rem; font-weight:600; padding:3px 8px; border-radius:999px; border:1px solid var(--line); color:var(--ink2); }
+  main { max-width:960px; margin:0 auto; padding:24px 16px 48px; }
+  header { text-align:center; margin-bottom:18px; padding:10px 4px 14px; border-bottom:1px solid var(--line); }
+  .bism { font-family:'Cairo',sans-serif; font-weight:700; font-size:1.02rem; color:var(--ink2); margin-bottom:2px; direction:rtl; }
+  .kicker { display:inline-block; font-size:.72rem; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--ink2); margin-bottom:4px; }
+  h1 { margin:0; font-size:clamp(1.38rem,3vw,2rem); line-height:1.2; letter-spacing:-.02em; background:linear-gradient(115deg, #D44324 0%, #5C6B8A 100%); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; text-wrap:balance; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr)); gap:14px 20px; }
+  .card { display:flex; flex-direction:column; gap:8px; text-decoration:none; color:inherit; background:transparent; border:0; border-top:3px solid var(--c); border-bottom:1px solid var(--line); border-radius:0; padding:14px 4px 16px; transition:background .14s; }
+  .card:hover { background:rgba(31,26,23,.025); }
+  .top { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 10px; }
+  .badge { font-size:.71rem; font-weight:800; letter-spacing:.05em; padding:3px 9px; border-radius:999px; background:var(--c); color:#fff; white-space:nowrap; }
+  .cnt { font-size:.8rem; font-weight:700; color:var(--ink2); white-space:nowrap; }
+  h2 { margin:1px 0 0; font-size:1.18rem; line-height:1.28; }
+  .sub { margin:0; font-size:.88rem; color:var(--ink2); }
+  .pills { display:flex; flex-wrap:wrap; gap:5px; margin-top:2px; }
+  .pill { font-size:.72rem; font-weight:600; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--ink2); }
   .pill.blk { border-color:#C81E3A; color:#C81E3A; background:rgba(200,30,58,.06); font-weight:700; }
-  .cta { margin-top:auto; padding-top:8px; font-weight:800; font-size:.9rem; color:var(--c); }
-  footer { text-align:center; margin-top:40px; font-size:.8rem; color:var(--ink2); }
+  .cta { margin-top:auto; padding-top:6px; font-weight:800; font-size:.88rem; color:var(--c); }
+  footer { text-align:center; margin-top:32px; font-size:.78rem; color:var(--ink2); }
 </style>
 </head>
 <body>
 <main>
   <header>
     <div class="bism" dir="rtl" lang="ar">بسم الله الرحمن الرحيم</div>
-    <span class="kicker">HNODY-NOTES &middot; Y4 Block Study Suite</span>
-    <h1>OB/GYN &amp; Anesthesiology &middot; Quiz &amp; Oral Apps</h1>
-    <p>Open Garden MCQ exam simulators &amp; active-recall oral viva coaches with <b>Wordkeys</b>, selective <b>Prof-Flip</b> rules, <b>Select Sources</b> filtering, dark mode, and <b>A4 2-Column Mistakes PDF</b> export.</p>
+    <span class="kicker">HNODY-NOTES &middot; Y4 Block</span>
+    <h1>OB/GYN &amp; Anesthesiology</h1>
   </header>
   <section style="margin-bottom:20px">
-    <a class="card" href="./study-plan.html" style="--c:#0F766E; border-top:4px solid transparent; border-image:linear-gradient(90deg,#0F766E,#B8336A) 1; direction:rtl; text-align:right; font-family:'Cairo',sans-serif;">
+    <a class="card" href="./study-plan.html" style="--c:#0F766E; border-top:3px solid #0F766E; direction:rtl; text-align:right; font-family:'Cairo',sans-serif;">
       <div class="top">
         <span class="badge" style="background:linear-gradient(90deg,#0F766E,#B8336A)">EXAMPLAN · خطة 9 أيام</span>
         <span class="cnt">14 – 22 ديسمبر · الامتحان 23 ديسمبر</span>
