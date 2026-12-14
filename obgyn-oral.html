@@ -5481,6 +5481,65 @@ a,.src-tbtn,.td-link,#setup .link{color:var(--accent-deep)!important}
 #stage .sq-q,#stage .subq-q{color:var(--accent-deep)!important}
 #stage .grade .g.chosen{box-shadow:0 0 0 2px var(--accent)!important}
 </style>
+
+<style id="hn-head2-2026-12-14">
+/* ===== Start page v3: header fills the row, centred Bismillah, one size per element on every screen, fewer lines ===== */
+/* Bismillah: centred, readable */
+#setup p.bism{text-align:center!important;margin:0 0 16px!important;display:block!important}
+#setup p.bism svg{height:30px!important;width:auto!important;opacity:.85;display:inline-block!important}
+#setup #presetBar{flex-wrap:wrap!important;overflow:visible!important;gap:8px!important}
+#setup>details,#setup>section>details,#setup .tips-fold,#setup details:not(.setup-card details){border-top:0!important;border-bottom:0!important}
+/* fixed sizes: the same element has the same size on every page and every screen */
+#setup header#ogMasthead h1.title{font-size:28px!important;line-height:1.15!important}
+#setup #ogFlowerSlot .og-fl-meta,#setup .og-fl-meta .hn-fl-why{font-size:13px!important}
+#setup p#setLede{font-size:14px!important;font-weight:600!important}
+#setup .og-dash>.og-stat,#setup #dailyStrip .daily-stat{font-size:13px!important}
+#setup .og-dash>.og-stat b,#setup #dailyStrip .daily-stat b{font-size:15px!important}
+#setup .og-search-in,#setup .oral-search-in{font-size:15px!important}
+#setup .preset-pill{font-size:14px!important}
+#setup .hn-menu-btn{font-size:14px!important}
+#setup .hn-menu-btn .hn-l{font-size:13px!important}
+#setup .src-title,#setup .td-title,#setup .opts-t,#setup #topicFold>summary>span:first-child{font-size:17px!important}
+#setup .src-sub,#setup .td-sub,#setup .opt-sum,#setup #topicFoldSum{font-size:13px!important}
+#setup #startBtn{font-size:16px!important}
+/* fewer lines: spacing and soft tinted rows instead of rules */
+#setup p#setLede{border:0!important;padding-bottom:0!important}
+#setup header#ogMasthead,#setup .setup-card{border:0!important}
+#setup .og-search-wrap,#setup .oral-search-wrap{border:0!important;box-shadow:none!important;background:var(--surface,#fff)!important;
+  border-radius:12px!important;padding-left:12px!important;padding-right:12px!important;outline:1px solid color-mix(in srgb,var(--accent) 18%,var(--line-faint))}
+#setup .og-search-wrap:focus-within,#setup .oral-search-wrap:focus-within{outline:2px solid var(--accent)!important;box-shadow:none!important}
+#setup .setup-card>#paperGroup,#setup .setup-card>#topicFold,#setup .setup-card>#topicDash,#setup .setup-card>#optFold{
+  border:0!important;background:color-mix(in srgb,var(--accent-tint) 40%,var(--surface,#fff))!important;border-radius:14px!important;padding:0 16px!important;margin-top:8px!important}
+#setup .setup-card>#paperGroup{margin-top:20px!important}
+#setup .setup-card>#paperGroup>details,#setup .setup-card>#topicDash>details,#setup .setup-card details,#setup .setup-card details>summary{border:0!important}
+#setup .setup-card details>summary{padding-top:14px!important;padding-bottom:14px!important}
+#setup .setup-card details[open]>summary{padding-bottom:8px!important}
+#setup .setup-card details[open]>:not(summary){padding-bottom:14px}
+#setup .setup-launch-bar{border:0!important;margin-top:16px!important;padding-top:0!important}
+#setup #optBox>.sg-switches{border:0!important}
+/* laptop and desktop: header on the left, the numbers on the right of the same rows (no empty corner) */
+@media (min-width:1024px){
+  #setup{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--hn-gut);align-items:center}
+  #setup>*{grid-column:1 / -1;min-width:0}
+  #setup>p.bism{grid-row:1}
+  #setup>header#ogMasthead{grid-column:1 / 8;grid-row:2}
+  #setup>p#setLede{grid-column:1 / 8;grid-row:3}
+  #setup>.setup-card{display:contents!important}
+  #setup .setup-card>*{grid-column:1 / -1}
+  #setup .setup-card>.og-dash,#setup .setup-card>#dailyStrip{grid-column:8 / 13!important;grid-row:2 / span 2;justify-self:end;align-self:center;margin:0!important;max-width:none!important}
+  #setup .setup-card>.og-dash{justify-content:flex-end!important}
+  #setup .setup-card>.og-search-wrap,#setup .setup-card>#oralSearchBox{margin-top:24px!important}
+  #setup .setup-card>#presetBar{grid-column:1 / 7!important}
+  #setup .setup-card>.og-sprint-bar{grid-column:7 / 13!important}
+  #setup .setup-card>.setup-grid-2{grid-column:1 / -1!important}
+}
+/* oral numbers as pills too (Today · Mastered · Due) */
+#setup #dailyStrip .daily-meta{gap:8px!important;flex-wrap:wrap}
+#setup #dailyStrip .daily-stat{display:inline-flex;align-items:baseline;gap:6px;padding:5px 12px;border:1px solid var(--line-faint);border-radius:99px;background:var(--surface,#fff)}
+#setup #dailyStrip .daily-stat:first-child{background:var(--accent-tint);border-color:transparent}
+#setup #dailyStrip .daily-stat b{color:var(--accent-deep)}
+@media (max-width:1023px){#setup .setup-card>.og-dash,#setup .setup-card>#dailyStrip{margin-top:16px!important}}
+</style>
 </head>
 <body data-screen="setup">
 <a class="skip-link" href="#stage">Skip to the case</a>
