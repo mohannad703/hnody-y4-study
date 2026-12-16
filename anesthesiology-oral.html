@@ -237,7 +237,7 @@ button:active:not(:disabled) { transform: scale(0.985); }
   grid-column: 1 / -1; display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--sp-4); align-items: stretch;
 }
-.pair-grid > .tint-strip { height: 100%; display: flex; flex-direction: column; }
+.pair-grid > .tint-strip { height: auto; display: block; }
 
 /* Responsive Question Header (2-row readable wrap on <540px so Topic never cuts to Blo...) */
 .q-bar {
@@ -379,34 +379,28 @@ button:active:not(:disabled) { transform: scale(0.985); }
 }
 @media (max-width: 639px) { .sec-eyebrow-tip { display: none; } }
 
-/* Subject-Harmonized Editorial Explanation Strips (palette follows the main flower; zero boxy rainbow clash!) */
+/* Boxless Open-Paper Editorial Explanations (zero limiting boxes, crisp scannable typography!) */
+.pair-grid {
+  grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0;
+}
 .tint-strip {
-  border-radius: var(--r-md); padding: 14px 16px;
-  background: rgba(255, 255, 255, 0.84);
-  border-top: 2px solid var(--bot-border);
+  grid-column: 1 / -1;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  padding: 13px 0;
+  border-top: 1px solid var(--line-soft);
 }
-@media (min-width: 640px) { .tint-strip { padding: 16px 20px; } }
-.tint-strip.rose { background: linear-gradient(180deg, var(--red-bg) 0%, rgba(255, 255, 255, 0.9) 100%); border-top-color: rgba(159, 18, 57, 0.45); }
-.tint-strip.green { background: linear-gradient(180deg, var(--green-bg) 0%, rgba(255, 255, 255, 0.92) 100%); border-top-color: rgba(21, 128, 61, 0.45); }
-.tint-strip.purple {
-  background: linear-gradient(180deg, var(--bot-learn-bg) 0%, rgba(255, 255, 255, 0.92) 100%);
-  border-top: 2.5px solid var(--bot-main);
-}
-.tint-strip.amber {
-  background: linear-gradient(180deg, var(--bot-twist-bg) 0%, rgba(255, 255, 255, 0.9) 100%);
-  border-top: 2px solid var(--bot-border-strong);
-}
+.tint-strip.rescue-card { border-top: 0; padding-top: 4px; }
 .tint-strip.accent {
-  background: linear-gradient(135deg, var(--bot-tint) 0%, rgba(255, 255, 255, 0.9) 100%);
-  border-top: 2.5px solid var(--bot-main);
+  background: color-mix(in srgb, var(--bot-tint) 62%, transparent 38%);
+  border-radius: var(--r-sm); padding: 13px 16px; border-top: 0; margin: 4px 0;
 }
-.tint-strip.orange { background: linear-gradient(180deg, var(--orange-bg) 0%, rgba(255, 255, 255, 0.92) 100%); border-top-color: rgba(194, 65, 12, 0.42); }
-.tint-strip.soft { background: transparent; border-top: 0; box-shadow: none; padding: 8px 0; }
+.tint-strip.orange { border-top: 1px solid var(--line-soft); }
+.tint-strip.soft { background: transparent; border-top: 1px solid var(--line-soft); padding: 10px 0; }
 
 .strip-kicker {
-  display: flex; align-items: center; gap: 4px;
+  display: flex; align-items: center; gap: 6px;
   font-family: var(--font-ui); font-size: 12px; font-weight: 800;
-  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px;
+  text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 6px;
 }
 .tint-strip.rose .strip-kicker { color: var(--red); }
 .tint-strip.green .strip-kicker { color: var(--green); }
@@ -417,69 +411,76 @@ button:active:not(:disabled) { transform: scale(0.985); }
 .tint-strip.soft .strip-kicker { color: var(--ink-2); }
 
 .strip-lead {
-  margin: 0; font-family: var(--font-read);
-  font-size: calc(16.6px * var(--read-scale)); font-weight: 600; line-height: 1.56; color: var(--ink-strong);
+  margin: 0; font-family: var(--font-ui);
+  font-size: calc(16.2px * var(--read-scale)); font-weight: 600; line-height: 1.62; color: var(--ink-strong);
+  max-width: 72ch;
 }
 .strip-body {
-  margin: 0; font-family: var(--font-read);
-  font-size: calc(15.6px * var(--read-scale)); line-height: 1.62; color: #26221F;
+  margin: 0; font-family: var(--font-ui);
+  font-size: calc(15.6px * var(--read-scale)); font-weight: 400; line-height: 1.68; color: #26221F;
+  max-width: 72ch;
 }
-.twist-list { margin: 4px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 7px; }
-.twist-list li { font-family: var(--font-read); font-size: calc(15.2px * var(--read-scale)); line-height: 1.54; color: #26221F; }
+.strip-body strong, .vs-why strong, .strip-lead strong { color: var(--ink-strong); font-weight: 700; }
+.exp-line { display: block; margin-bottom: 5px; }
+.exp-line:last-child { margin-bottom: 0; }
+.lock-quote {
+  margin: 0; padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--bot-main);
+  font-family: var(--font-ui); font-size: calc(16px * var(--read-scale)); font-weight: 700;
+  line-height: 1.58; color: var(--ink-strong); max-width: 70ch;
+}
+.twist-list { margin: 2px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+.twist-list li { font-family: var(--font-ui); font-size: calc(15.2px * var(--read-scale)); line-height: 1.58; color: #26221F; }
 .twist-list li::marker { color: var(--bot-main); }
 .trap-inline {
-  margin: 10px 0 0; padding: 8px 11px; border-radius: var(--r-sm);
-  background: var(--orange-bg);
-  font-family: var(--font-read); font-size: calc(14.5px * var(--read-scale)); line-height: 1.5; color: var(--ink);
+  margin: 10px 0 0; padding: 8px 12px; border-radius: var(--r-sm);
+  background: var(--orange-bg); max-width: 72ch;
+  font-family: var(--font-ui); font-size: calc(14.5px * var(--read-scale)); line-height: 1.52; color: var(--ink);
 }
-.trap-inline strong { font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); margin-right: 4px; }
+.trap-inline strong { font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--orange); margin-right: 5px; }
 
-/* Card 1: Personalized Side-by-Side "Your Pick vs Right Answer" (Clean Editorial Contrast) */
-.vs-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
-@media (min-width: 720px) { .vs-grid { grid-template-columns: 1fr 1fr; } }
+/* Card 1: Open Full-Width Verdict ("Your Pick — Why Not" then "Right Answer — Why It Wins", zero cramped boxes!) */
+.vs-grid { display: flex; flex-direction: column; gap: 12px; padding: 4px 0 8px; }
 .vs-card {
-  border-radius: var(--r-md); padding: 14px 16px;
-  display: flex; flex-direction: column; gap: 6px;
-  background: rgba(255, 255, 255, 0.92);
+  background: transparent; border: 0; border-radius: 0;
+  padding: 2px 0 2px 14px;
+  display: flex; flex-direction: column; gap: 4px;
+  max-width: 74ch;
 }
-.vs-card.yours {
-  background: linear-gradient(180deg, var(--red-bg) 0%, rgba(255, 255, 255, 0.94) 55%);
-  border-top: 2.5px solid rgba(159, 18, 57, 0.55);
-}
-.vs-card.right {
-  background: linear-gradient(180deg, var(--green-bg) 0%, rgba(255, 255, 255, 0.94) 55%);
-  border-top: 2.5px solid rgba(21, 128, 61, 0.58);
-}
+.vs-card.yours { border-left: 3px solid var(--red); }
+.vs-card.right { border-left: 3px solid var(--green); }
 .vs-lbl {
-  display: flex; align-items: center; gap: 4px;
+  display: flex; align-items: center; gap: 5px;
   font-family: var(--font-ui); font-size: 12px; font-weight: 800;
-  text-transform: uppercase; letter-spacing: 0.07em;
+  text-transform: uppercase; letter-spacing: 0.08em;
 }
 .vs-card.yours .vs-lbl { color: var(--red); }
 .vs-card.right .vs-lbl { color: var(--green); }
-.vs-choice { font-family: var(--font-ui); font-size: 15.5px; font-weight: 800; color: var(--ink-strong); line-height: 1.32; }
-.vs-why { margin: 0; font-family: var(--font-read); font-size: calc(15.2px * var(--read-scale)); line-height: 1.56; color: #26221F; }
+.vs-choice { font-family: var(--font-ui); font-size: 16.5px; font-weight: 800; color: var(--ink-strong); line-height: 1.3; }
+.vs-why { margin: 0; font-family: var(--font-ui); font-size: calc(15.6px * var(--read-scale)); line-height: 1.66; color: #26221F; }
 .vs-flip {
-  margin-top: 6px; padding-top: 8px; border-top: 1px solid rgba(159, 18, 57, 0.14); background: transparent;
-  font-family: var(--font-read); font-size: calc(14.4px * var(--read-scale)); line-height: 1.48; color: var(--ink);
+  margin-top: 4px; padding: 5px 10px; border-radius: var(--r-sm);
+  background: var(--bot-soft); align-self: flex-start;
+  font-family: var(--font-ui); font-size: calc(14.2px * var(--read-scale)); line-height: 1.48; color: var(--ink);
 }
-.vs-flip b { font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bot-deep); margin-right: 4px; }
+.vs-flip b { font-family: var(--font-ui); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--bot-deep); margin-right: 5px; }
 
-/* "When You See -> Select" Trigger Strip (subject-flower harmonized!) */
+/* Visual "When You See -> Select" Formula Strip (clean scannable pill bar!) */
 .clue-rule {
-  margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--bot-border); background: transparent;
-  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px;
+  margin-top: 10px; padding: 9px 13px; border-radius: var(--r-sm);
+  background: color-mix(in srgb, var(--bot-tint) 58%, #FFFFFF 42%);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; max-width: 74ch;
 }
-.strip-kicker + .clue-rule { margin-top: 2px; padding-top: 0; border-top: 0; }
+.strip-kicker + .clue-rule { margin-top: 2px; }
 .clue-badge {
   flex: none; padding: 2px 9px; border-radius: var(--r-pill);
   font-family: var(--font-ui); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
 }
-.clue-badge.see { background: var(--bot-tint); color: var(--bot-deep); }
-.clue-badge.pick { background: var(--green-bg); color: var(--green); }
-.clue-arrow { color: var(--bot-main); font-weight: 800; font-family: var(--font-ui); }
-.clue-see-txt { font-family: var(--font-read); font-size: calc(15px * var(--read-scale)); color: var(--ink); }
-.clue-pick-txt { font-family: var(--font-ui); font-size: 14.8px; font-weight: 800; color: var(--green); }
+.clue-badge.see { background: var(--bot-main); color: #FFFFFF; }
+.clue-badge.pick { background: var(--green); color: #FFFFFF; }
+.clue-arrow { color: var(--bot-deep); font-weight: 800; font-family: var(--font-ui); font-size: 15px; }
+.clue-see-txt { font-family: var(--font-ui); font-size: calc(14.8px * var(--read-scale)); font-weight: 600; color: var(--ink); }
+.clue-pick-txt { font-family: var(--font-ui); font-size: 15px; font-weight: 800; color: var(--green); }
 
 /* Compact Open-Paper Quiz Option Rows + Intuitive Strikethrough Cross-Out */
 .opt-list { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 2px; }
@@ -544,7 +545,7 @@ button:active:not(:disabled) { transform: scale(0.985); }
 .opt-eyebrow { font-family: var(--font-ui); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
 .opt-eyebrow.kill { color: var(--red); }
 .opt-eyebrow.flip { color: var(--blue); }
-.opt-text { margin: 0; font-family: var(--font-read); font-size: calc(14.5px * var(--read-scale)); line-height: 1.5; color: #26221F; }
+.opt-text { margin: 0; font-family: var(--font-ui); font-size: calc(14.6px * var(--read-scale)); line-height: 1.56; color: #26221F; }
 .opt-toggle-btn {
   width: 100%; min-height: 36px; padding: 0 10px 4px 44px; text-align: left;
   font-family: var(--font-ui); font-size: 12.5px; font-weight: 700; color: var(--bot-deep); opacity: 0.78;
@@ -585,7 +586,7 @@ button:active:not(:disabled) { transform: scale(0.985); }
 }
 .chk-row.ticked .chk-dot { background: var(--green); color: #fff; }
 .chk-q { flex: 1; font-family: var(--font-ui); font-size: 15.5px; font-weight: 800; color: var(--ink); line-height: 1.35; }
-.chk-a { font-family: var(--font-read); font-size: calc(16px * var(--read-scale)); line-height: 1.64; color: #26221F; margin: 4px 0 0 39px; }
+.chk-a { font-family: var(--font-ui); font-size: calc(15.6px * var(--read-scale)); line-height: 1.66; color: #26221F; margin: 3px 0 0 39px; max-width: 72ch; }
 @media (max-width: 520px) { .chk-a { margin-left: 0; } }
 
 .cloze-blank {
@@ -1429,6 +1430,17 @@ window.HN_CORE = (function () {
     return s;
   }
 
+  function fmtReadable(text, opts) {
+    const raw = String(text || "").trim();
+    if (!raw) return "";
+    // Break dense 3+ sentence explanation paragraphs into crisp, airy visual lines for effortless scanning
+    const sents = raw.split(/(?<=[.!?])\s+(?=[A-Z*0-9])/);
+    if (sents.length >= 3 && raw.length > 150) {
+      return sents.map(st => `<span class="exp-line">${fmt(st, opts)}</span>`).join("");
+    }
+    return fmt(raw, opts);
+  }
+
   function highlightNegatives(html) {
     return String(html || "").split(/(<[^>]+>)/g).map((part, i) => {
       if (i % 2 === 1) return part;
@@ -2120,7 +2132,7 @@ window.HN_CORE = (function () {
 
   return {
     DATA, QUESTIONS, GLOSSARY, TOPICS, SOURCES, YEARS, STATE, MODE, DEFAULT_SETTINGS,
-    saveState, resetSettings, clearProgress, isSheetOpen, applyTextSize, esc, fmt, splitVignetteAndAsk,
+    saveState, resetSettings, clearProgress, isSheetOpen, applyTextSize, esc, fmt, fmtReadable, splitVignetteAndAsk,
     renderCompare, renderImage, renderDiagram, mistakeIds, matchingPool, filterPool,
     shuffleArray, toast, renderTopicRail, renderRightRail, renderMenuDrawer,
     openSheet, closeSheets, scrollToReveal, attachSwipe, printMistakes
@@ -2523,8 +2535,8 @@ window.HN_CORE = (function () {
       const hasRem = Boolean(q.remember), hasTrap = Boolean(q.trap);
       const oralPairHtml = (hasRem || hasTrap) ? `
         <div class="pair-grid">
-          ${hasRem ? `<div class="tint-strip green ${hasTrap ? "span-6" : "span-12"}"><div class="strip-kicker">${F.remember || ""}<span>1-Line Exam Lock-In</span></div><p class="strip-body">${C.fmt(q.remember)}</p></div>` : ""}
-          ${hasTrap ? `<div class="tint-strip orange ${hasRem ? "span-6" : "span-12"}"><div class="strip-kicker">${F.trap || ""}<span>Examiner Trap</span></div><p class="strip-body">${C.fmt(q.trap)}</p></div>` : ""}
+          ${hasRem ? `<div class="tint-strip green span-12"><div class="strip-kicker">${F.remember || ""}<span>1-Line Exam Lock-In</span></div><p class="lock-quote">${C.fmt(q.remember)}</p></div>` : ""}
+          ${hasTrap ? `<div class="tint-strip orange span-12"><div class="strip-kicker">${F.trap || ""}<span>Examiner Trap</span></div><p class="strip-body">${C.fmt(q.trap)}</p></div>` : ""}
         </div>` : "";
 
       const moreParts = [];
