@@ -436,7 +436,7 @@ function renderStart(){stopTimer();document.body.classList.add("on-start");C.set
                 return `<div class="start-garden-wrap"><div class="start-garden-stage${gMid ? "" : " sg-two"}" id="startGardenStage" role="button" tabindex="0" aria-label="Replay flower bloom"><div class="sg-breeze"><img decoding="async" class="sg-frame sg-bud" src="${gBud}" alt="">${gMid ? `<img decoding="async" class="sg-frame sg-mid" src="${gMid}" alt="">` : ""}<img decoding="async" class="sg-frame sg-full" src="${gFull}" alt=""></div></div><span class="sg-mote sg-m1" aria-hidden="true"></span><span class="sg-mote sg-m2" aria-hidden="true"></span><span class="sg-mote sg-m3" aria-hidden="true"></span><span class="sg-replay-tip" aria-hidden="true">Replay bloom</span></div>`;
               }
               return gFull ? `<div class="start-garden-wrap" aria-hidden="true"><img decoding="async" class="start-garden-art" src="${gFull}" alt=""></div>` : (F.hero ? `<div class="start-flower-plate" aria-hidden="true">${F.hero}</div>` : "");
-            })()} </div></div><div class="start-cta-row"><button type="button" class="btn-primary" id="btnStart"><span>${startActionLbl}</span></button> ${miss > 0 ? `<button type="button" class="btn-secondary" id="btnQuickRetry" style="color:var(--red);border-color:rgba(143,29,50,.32);"><span>Retry Missed (${miss})</span></button>` : ""} ${guideCnt > 0 ? `<button type="button" class="btn-secondary" id="btnStartGuides"><span>Topic Guides (${guideCnt})</span></button>` : ""} ${repCnt > 0 ? `<button type="button" class="btn-secondary" id="btnOralRepeated"><span>Most Repeated (${repCnt})</span></button>` : ""} <button type="button" class="btn-secondary" id="btnNightBefore"><span>Night-Before Sheet</span></button> </div><div class="setup-bar" aria-label="Viva session filters"> ${showSourceBar ? `<label class="sb-ctl"><span class="sb-lbl">Exam / Bank</span><select class="sb-sel" id="selSource">
+            })()} </div></div><div class="start-cta-row"><button type="button" class="btn-primary" id="btnStart"><span>${startActionLbl}</span></button> ${miss > 0 ? `<button type="button" class="btn-secondary" id="btnQuickRetry" style="color:var(--red);border-color:rgba(143,29,50,.32);"><span>Retry Missed (${miss})</span></button>` : ""} ${guideCnt > 0 ? `<button type="button" class="btn-secondary" id="btnStartGuides"><span>Topic Guides (${guideCnt})</span></button>` : ""} ${repCnt > 0 ? `<button type="button" class="btn-secondary" id="btnOralRepeated"><span>Most Repeated (${repCnt})</span></button>` : ""} <button type="button" class="btn-secondary" id="btnNightBefore"><span>Quick Sheet (${C.matchingPool({filter:"all"}).length})</span></button> </div><div class="setup-bar" aria-label="Viva session filters"> ${showSourceBar ? `<label class="sb-ctl"><span class="sb-lbl">Exam / Bank</span><select class="sb-sel" id="selSource">
             <option value="all"${s.source === "all" ? " selected" : ""}>All banks (${C.QUESTIONS.length})</option>
             ${showHotShortcut ? `<option value="__hot"${s.source === "__hot" ? " selected" : ""}>26–27 Block (${hotCnt})</option>` : ""}
             ${srcList.map(([src, cnt]) => `<option value="${C.esc(src)}"${s.source === src ? " selected" : ""}>${C.esc(src)} (${cnt})</option>`).join("")}
@@ -457,13 +457,19 @@ confirmClearArm=false;C.clearProgress();slotRated={};session=[];renderStart();C.
 function openNightBeforeSheet(){
   const body=document.getElementById("guideBody"),titleEl=document.getElementById("guideTitle");
   if(!body||!titleEl)return;
-  titleEl.textContent=`Night-Before Rapid Sheet (${C.QUESTIONS.length} cases)`;
+  const s=C.STATE.settings;
+  const pool=C.matchingPool({filter:"all"});
+  const scopeParts=[];
+  if(s.source&&s.source!=="all")scopeParts.push(s.source==="__hot"?"26–27 Block":s.source);
+  if(s.topic&&s.topic!=="all")scopeParts.push(s.topic);
+  const scopeTxt=scopeParts.length?` · ${scopeParts.join(" · ")}`:"";
+  titleEl.textContent=`Quick Sheet${scopeTxt} (${pool.length} ${pool.length===1?"case":"cases"})`;
   let qStr="";
-  body.innerHTML=`<input type="search" class="nav-search" id="nbSearch" placeholder="Filter by topic or keyword (e.g., PCOS, ACLS, PPH, Methotrexate)…" aria-label="Filter night-before sheet"><div class="nb-list" id="nbList"></div>`;
+  body.innerHTML=`<input type="search" class="nav-search" id="nbSearch" placeholder="Search inside this quick sheet (e.g., PCOS, ACLS, PPH)…" aria-label="Search quick sheet"><div class="nb-list" id="nbList"></div>`;
   const listEl=body.querySelector("#nbList");
   const draw=()=>{
     const f=qStr.trim().toLowerCase();
-    const rows=C.QUESTIONS.filter(q=>!f||(q.topic||"").toLowerCase().includes(f)||(q.q||"").toLowerCase().includes(f)||(q.say_first||"").toLowerCase().includes(f));
+    const rows=pool.filter(q=>!f||(q.topic||"").toLowerCase().includes(f)||(q.q||"").toLowerCase().includes(f)||(q.say_first||"").toLowerCase().includes(f));
     listEl.innerHTML=rows.map((q,i)=>{
       const blob=(q.say_first||"")+" "+(q.subqa||[]).map(x=>x.a||"").join(" ");
       const nums=Array.from(new Set(blob.match(/(?:[<>≥≤~±]?\d+(?:[.,–-]\d+)?\s*(?:%|mg\/dL|mEq\/L|mmHg|mIU\/mL|ng\/dL|mcg\/dL|g\/dL|cm|mm|mL|min|h|hr|hours|days|wk|weeks|months|yr|years|bpm|J\/kg|cmH₂O|L\/min)?)/g)||[])).filter(x=>x.length>=2).slice(0,8);
