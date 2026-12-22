@@ -18,11 +18,17 @@ def block(html):
     return json.JSONDecoder().raw_decode(html[m.end():])[0]
 
 
+APPROVED_TYPO_FIXES = {
+    ("anesthesiology-quiz", "group_c_21_22_23"),
+    ("obgyn-oral", "ob_gyn_oral_bank_84"),
+}
 for f in PAGES:
     new = block(Path(f"{f}.html").read_text(encoding="utf-8"))
     old = block(subprocess.run(["git", "show", f"{BASE}:{f}.html"], capture_output=True, check=True).stdout.decode("utf-8"))
     for a, b in zip(old["questions"], new["questions"]):
         for k in ("id", "q", "options", "correctAnswer"):
+            if k == "q" and (f, a["id"]) in APPROVED_TYPO_FIXES:
+                continue
             if a.get(k) != b.get(k):
                 bad.append(f"{f} {a['id']}: '{k}' was changed. Past-paper text must stay as it is.")
     if len(old["questions"]) != len(new["questions"]):

@@ -121,6 +121,13 @@
 .why-others-fold{grid-column:1 / -1 !important;width:100% !important;min-width:0 !important}
 .study-col > *{grid-column:1 / -1 !important;min-width:0 !important}
 
+
+.q-repeat-pill{border-radius:7px !important;padding:2px 8px !important;min-height:24px !important;font-size:11.5px !important;line-height:1.2 !important}
+.q-topic-btn{border-radius:8px !important;min-height:28px !important;height:28px !important;padding:0 9px !important;gap:5px !important;font-size:12px !important}
+.q-topic-btn .q-topic-main{font-size:12px !important;line-height:1 !important}
+.q-topic-btn .q-guide-tag svg{width:13px !important;height:13px !important}
+.exam-timer-pill{border-radius:7px !important;padding:2px 8px !important;min-height:24px !important}
+
 </style></head><body data-mode="quiz"><a href="#stage" class="skip-link">Skip to content</a><header class="topbar"><div class="tb-left"><button type="button" class="icon-btn tb-menu-btn" id="btnRail" title="Study Menu & Settings" aria-label="Open Study Menu & Settings"><span class="tb-stem" aria-hidden="true"></span><span class="tb-menu-lbl">Menu</span></button><button type="button" class="tb-title" id="btnHome" title="Back to start"><span class="tb-title-full">OB/GYN · Y4 Question Bank</span><span class="tb-title-short">OB/GYN · Quiz</span></button></div><div class="tb-right"><button type="button" class="tb-count-pill hidden" id="btnMenu" aria-label="Open Navigator, Round Progress & Topics"><span id="tbCountTxt">1 / 1</span></button><button type="button" class="icon-btn" id="btnSettings" aria-label="Study settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6.5" x2="20" y2="6.5"/><circle cx="9" cy="6.5" r="2.2" fill="var(--paper)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--paper)"/><line x1="4" y1="17.5" x2="20" y2="17.5"/><circle cx="10.5" cy="17.5" r="2.2" fill="var(--paper)"/></svg><span class="tb-btn-lbl">Settings</span></button></div><div class="prog-track"><div class="prog-fill" id="progFill"></div></div></header><div class="shell"><main class="stage" id="stage" tabindex="-1"></main><aside class="margin-specimen hidden" id="marginSpecimen" aria-hidden="true"></aside></div><section class="print-sheet" id="printSheet"></section><dialog class="sheet-dialog side-drawer" id="menuSheet" aria-label="Study menu: Navigator, Round Progress and Topics"><div class="sheet drawer-sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="12.5" y1="9" x2="17" y2="9"/><line x1="12.5" y1="13" x2="17" y2="13"/></svg></span><h2>Study Menu</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="menuBody"></div></div></dialog><dialog class="sheet-dialog" id="chooseSheet" aria-label="Choose topic and source"><div class="sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3.5" x2="12" y2="6.5"/><line x1="12" y1="17.5" x2="12" y2="20.5"/><line x1="3.5" y1="12" x2="6.5" y2="12"/><line x1="17.5" y1="12" x2="20.5" y2="12"/></svg></span><h2>Choose Focus</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="chooseBody"></div></div></dialog><dialog class="sheet-dialog" id="guideSheet" aria-label="Topic Guide crash-card"><div class="sheet guide-sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 6.5C2 5.4 2.9 4.5 4 4.5h4.5c1.9 0 3.5 1.1 3.5 2.7v12.3c0-1.2-1.4-2-3.2-2H4c-1.1 0-2-.9-2-2v-9z"/><path d="M22 6.5c0-1.1-.9-2-2-2h-4.5c-1.9 0-3.5 1.1-3.5 2.7v12.3c0-1.2 1.4-2 3.2-2H20c1.1 0 2-.9 2-2v-9z"/></svg></span><h2 id="guideTitle">Topic Guide</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="guideBody"></div></div></dialog><dialog class="sheet-dialog" id="settingsSheet" aria-label="Settings"><div class="sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6.5" x2="20" y2="6.5"/><circle cx="9" cy="6.5" r="2.2" fill="var(--paper)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--paper)"/><line x1="4" y1="17.5" x2="20" y2="17.5"/><circle cx="10.5" cy="17.5" r="2.2" fill="var(--paper)"/></svg></span><h2>Study Settings</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="settingsBody"></div></div></dialog>
 
 <script>
@@ -282,7 +289,28 @@ function dueIds(){
     q._repeatIds=g;
   });
 })();
-function repeatedCount(){return QUESTIONS.filter(q=>q._repeatCount>=2).length;}
+function _stemSim90(a,b){
+  const na=String(a||"").toLowerCase().replace(/\[[^\]]*\]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+  const nb=String(b||"").toLowerCase().replace(/\[[^\]]*\]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+  if(!na||!nb)return 0;
+  if(na===nb)return 1;
+  const bg=s=>{const m=new Map();for(let i=0;i<s.length-1;i++){const g=s.slice(i,i+2);m.set(g,(m.get(g)||0)+1);}return m;};
+  const ma=bg(na),mb=bg(nb);
+  let inter=0;ma.forEach((v,k)=>{if(mb.has(k))inter+=Math.min(v,mb.get(k));});
+  return (2*inter)/(Math.max(1,na.length-1)+Math.max(1,nb.length-1));
+}
+function dedupRepeated(list){
+  const normAns=s=>String(s||"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+  const sorted=list.slice().sort((a,b)=>(b._repeatCount||1)-(a._repeatCount||1)||((b.hot?1:0)-(a.hot?1:0)));
+  const kept=[];
+  sorted.forEach(q=>{
+    const ans=normAns(q.correctAnswer);
+    const dup=kept.some(k=>normAns(k.correctAnswer)===ans&&_stemSim90(q.q||q.stem,k.q||k.stem)>=0.90);
+    if(!dup)kept.push(q);
+  });
+  return kept;
+}
+function repeatedCount(){return dedupRepeated(QUESTIONS.filter(q=>q._repeatCount>=2)).length;}
 function buildBalancedPool(pool,size){
   if(!size||size==="all"||pool.length<=Number(size))return shuffleArray(pool);
   const n=Number(size);
@@ -312,7 +340,7 @@ else if(s.filter==="bookmarked"){pool=pool.filter(q=>STATE.bookmarks[q.id]);}
 else if(s.filter==="unanswered"){pool=pool.filter(q=>MODE==="oral"?!STATE.oralDone[q.id]:!STATE.answers[q.id]);}
 else if(s.filter==="hot"){pool=pool.filter(q=>q.hot);}
 else if(s.filter==="due"){const dSet=new Set(dueIds());pool=pool.filter(q=>dSet.has(q.id));}
-else if(s.filter==="repeated"){pool=pool.filter(q=>q._repeatCount>=2).sort((a,b)=>(b._repeatCount||1)-(a._repeatCount||1));}
+else if(s.filter==="repeated"){pool=dedupRepeated(pool.filter(q=>q._repeatCount>=2));}
 return pool;}
 function filterPool(opts){const s=Object.assign({},STATE.settings,opts||{});let pool=matchingPool(s);if(s.studyStyle==="exam"&&s.topic==="all"&&s.filter==="all"){return buildBalancedPool(pool,s.size);}if(s.shuffleQ&&s.filter!=="repeated")pool=shuffleArray(pool);if(s.size&&s.size!=="all"&&Number(s.size)>0)pool=pool.slice(0,Number(s.size));return pool;}
 
