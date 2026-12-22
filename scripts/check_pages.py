@@ -52,11 +52,13 @@ with sync_playwright() as p:
                 r = pg.evaluate("""()=>({side:document.documentElement.scrollWidth-innerWidth,
                   cut:[...document.querySelectorAll('button')].filter(e=>e.offsetParent).filter(e=>{const r=e.getBoundingClientRect();
                     return r.width&&(r.right>innerWidth+1||r.left<-1)}).map(e=>e.innerText.trim().slice(0,30)),
-                  tables:[...document.querySelectorAll('.cmp-wrap')].filter(e=>e.scrollHeight>e.clientHeight+2).length})""")
+                  tables:[...document.querySelectorAll('.cmp-wrap')].filter(e=>e.scrollHeight>e.clientHeight+2).length,
+                  narrow:(()=>{const sc=document.querySelector('.study-col');if(!sc)return [];const sw=sc.getBoundingClientRect().width;return [...sc.children].filter(e=>e.offsetParent).map(e=>({c:e.className,w:Math.round(e.getBoundingClientRect().width)})).filter(x=>x.w<sw*0.5&&!/all-q-divider|post-twig/.test(x.c)).map(x=>x.c);})()})""")
                 where = f"{f} {w}x{h} item {step + 1}"
                 if r["side"] > 1: bad.append(f"{where}: page scrolls sideways by {r['side']} px")
                 if r["cut"]: bad.append(f"{where}: cut buttons {r['cut']}")
                 if r["tables"]: bad.append(f"{where}: {r['tables']} table(s) with hidden rows")
+                if r["narrow"]: bad.append(f"{where}: squeezed grid children {r['narrow']}")
                 pg.evaluate("document.querySelector('#topNext')?.click()")
                 pg.wait_for_timeout(80)
             if miss: bad.append(f"{f}: missing pictures {miss}")
