@@ -51,6 +51,45 @@ html{scroll-padding-top:calc(var(--topbar-h,52px) + 12px);scroll-padding-bottom:
   .qs-it{padding:6pt 0 !important;margin-bottom:0 !important}
 }
 /* HNODY-ORAL-UX-V2-END */
+
+/* HNODY-ORAL-MEMORY-V3-CSS-START */
+[data-mode="oral"] #btnHideKeys{display:none !important}
+.hn-how-fold{grid-column:1 / -1;width:100%}
+@media (max-width:639px){
+  [data-mode="oral"] #topPrev,[data-mode="oral"] #topNext,[data-mode="oral"] #btnNavCount{display:none !important}
+  [data-mode="oral"] .q-bar-right{justify-content:flex-start;gap:6px}
+}
+.hn-mem-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:14px 0 0}
+.hn-mem-btn{display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--bot-border);background:#fff;color:var(--i0);font-family:var(--fu);font-size:12.8px;font-weight:700;cursor:pointer;transition:background-color 140ms var(--eo),border-color 140ms var(--eo),color 140ms var(--eo),transform 120ms var(--eo);white-space:nowrap}
+.hn-mem-btn:hover{border-color:var(--bot-main);color:var(--bot-deep);background:var(--bot-tint)}
+.hn-mem-btn:active{transform:scale(.975)}
+.hn-mem-btn[aria-pressed="true"],.hn-mem-btn.on{background:var(--bot-deep);border-color:var(--bot-deep);color:#fff}
+.hn-mem-btn.hn-has-cue{border-color:color-mix(in oklab,var(--bot-main) 50%,var(--bot-border));background:var(--bot-tint);color:var(--bot-deep)}
+.hn-mem-btn .hn-ic{font-size:13.5px;line-height:1}
+.hn-mem-speed{min-height:32px;padding:0 9px;border-radius:999px;border:1px solid var(--bot-border);background:var(--bot-soft);color:var(--bot-deep);font-family:var(--fu);font-size:11.8px;font-weight:700;cursor:pointer}
+.hn-anchors-box{margin:10px 0 0;padding:11px 13px;border-radius:12px;background:var(--bot-soft);border:1px solid var(--bot-border);display:flex;flex-direction:column;gap:8px}
+.hn-anchors-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-family:var(--fu);font-size:11.8px;font-weight:700;color:var(--i2)}
+.hn-anchors-chips{display:flex;flex-wrap:wrap;gap:6px}
+.hn-achip{min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid color-mix(in oklab,var(--bot-main) 30%,var(--bot-border));background:#fff;color:var(--bot-deep);font-family:var(--fu);font-size:12.4px;font-weight:700;cursor:pointer;transition:all 130ms var(--eo);text-align:left;max-width:100%;overflow-wrap:break-word}
+.hn-achip.locked{background:#1B653A;border-color:#1B653A;color:#fff}
+.hn-achip.locked::before{content:"✓ "}
+.hn-cue-banner{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:color-mix(in oklab,var(--bot-tint) 75%,#fff 25%);border:1px dashed color-mix(in oklab,var(--bot-main) 45%,transparent);font-family:var(--fu);font-size:13px;line-height:1.45;color:var(--bot-deep);display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.hn-cue-banner strong{font-weight:800}
+.hn-cue-edit-btn{background:none;border:0;color:var(--bot-main);font-weight:700;font-size:12px;cursor:pointer;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.hn-cue-editor{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:#fff;border:1.5px solid color-mix(in oklab,var(--bot-main) 40%,var(--bot-border));display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hn-cue-editor input{flex:1 1 180px;min-width:0;min-height:40px;padding:0 12px;border:1.5px solid var(--ln);border-radius:9px;font-family:var(--fu);font-size:14px;color:var(--ik);background:var(--paper)}
+.hn-cue-editor button{min-height:40px;padding:0 14px;border-radius:9px;font-family:var(--fu);font-size:13px;font-weight:700;cursor:pointer;border:1.5px solid var(--ln);background:#fff;color:var(--i0)}
+.hn-cue-editor button.save{background:var(--bot-deep);border-color:var(--bot-deep);color:#fff}
+.hn-swipe-tip{margin:8px 0 0;font-family:var(--fu);font-size:11.6px;color:var(--i2);text-align:center;opacity:.78}
+@media (min-width:768px){.hn-swipe-tip{display:none}}
+.hn-how-grid{display:grid;grid-template-columns:1fr;gap:8px;padding:8px 0 4px}
+@media (min-width:640px){.hn-how-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.hn-how-step{background:#fff;border:1px solid var(--bot-border);border-radius:12px;padding:11px 13px;display:flex;gap:10px;align-items:flex-start}
+.hn-how-num{width:24px;height:24px;border-radius:999px;background:var(--bot-tint);color:var(--bot-deep);font-family:var(--fu);font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.hn-how-step h3{margin:0 0 3px;font-family:var(--fu);font-size:13.4px;font-weight:800;color:var(--ik)}
+.hn-how-step p{margin:0;font-family:var(--fu);font-size:12.6px;line-height:1.45;color:var(--i2)}
+@media print{.hn-mem-bar,.hn-anchors-box,.hn-cue-editor,.hn-swipe-tip,.hn-how-fold{display:none !important}}
+/* HNODY-ORAL-MEMORY-V3-CSS-END */
 </style></head><body data-mode="oral"><a href="#stage" class="skip-link">Skip to content</a><header class="topbar"><div class="tb-left"><button type="button" class="icon-btn tb-menu-btn" id="btnRail" aria-label="Open Study Menu &amp; Settings"><span class="tb-stem" aria-hidden="true"></span><span class="tb-menu-lbl">Menu</span></button><button type="button" class="tb-title" id="btnHome" title="Back to start"><span class="tb-title-full">Internal Med · Y4 Oral Bank</span><span class="tb-title-short">Internal Med · Oral</span></button></div><div class="tb-right"><button type="button" class="tb-count-pill hidden" id="btnMenu" aria-label="Open Navigator, Round Progress & Topics"><span id="tbCountTxt">1 / 1</span></button><button type="button" class="icon-btn" id="btnSettings" aria-label="Study settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6.5" x2="20" y2="6.5"/><circle cx="9" cy="6.5" r="2.2" fill="var(--paper)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--paper)"/><line x1="4" y1="17.5" x2="20" y2="17.5"/><circle cx="10.5" cy="17.5" r="2.2" fill="var(--paper)"/></svg><span class="tb-btn-lbl">Settings</span></button></div><div class="prog-track"><div class="prog-fill" id="progFill"></div></div></header><div class="shell"><main class="stage" id="stage" tabindex="-1"></main><aside class="margin-specimen hidden" id="marginSpecimen" aria-hidden="true"></aside></div><section class="print-sheet" id="printSheet"></section><dialog class="sheet-dialog side-drawer" id="menuSheet" aria-label="Study menu: Navigator, Round Progress and Topics"><div class="sheet drawer-sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="12.5" y1="9" x2="17" y2="9"/><line x1="12.5" y1="13" x2="17" y2="13"/></svg></span><h2>Study Menu</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="menuBody"></div></div></dialog><dialog class="sheet-dialog" id="chooseSheet" aria-label="Choose topic and source"><div class="sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="3.5" x2="12" y2="6.5"/><line x1="12" y1="17.5" x2="12" y2="20.5"/><line x1="3.5" y1="12" x2="6.5" y2="12"/><line x1="17.5" y1="12" x2="20.5" y2="12"/></svg></span><h2>Choose Focus</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="chooseBody"></div></div></dialog><dialog class="sheet-dialog" id="guideSheet" aria-label="Topic Guide crash-card"><div class="sheet guide-sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 5.5A2.5 2.5 0 0 1 5 3h5a2.5 2.5 0 0 1 2 1v16a2.5 2.5 0 0 0-2-1H5a2.5 2.5 0 0 0-2.5 2.5Z"/><path d="M21.5 5.5A2.5 2.5 0 0 0 19 3h-5a2.5 2.5 0 0 0-2 1v16a2.5 2.5 0 0 1 2-1h5a2.5 2.5 0 0 1 2.5 2.5Z"/></svg></span><h2 id="guideTitle">Topic Guide</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="guideBody"></div></div></dialog><dialog class="sheet-dialog" id="settingsSheet" aria-label="Settings"><div class="sheet"><div class="sheet-head"><div class="sheet-title-wrap"><span class="sheet-flower" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6.5" x2="20" y2="6.5"/><circle cx="9" cy="6.5" r="2.2" fill="var(--paper)"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="var(--paper)"/><line x1="4" y1="17.5" x2="20" y2="17.5"/><circle cx="10.5" cy="17.5" r="2.2" fill="var(--paper)"/></svg></span><h2>Oral Settings</h2></div><button type="button" class="icon-btn" data-close-sheet aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="17.5" y1="6.5" x2="6.5" y2="17.5"/><line x1="6.5" y1="6.5" x2="17.5" y2="17.5"/></svg></button></div><div class="sheet-body" id="settingsBody"></div></div></dialog>
 
 <script>
@@ -404,5 +443,349 @@ if(e.key.toLowerCase()==="q"&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!C.isSheetOpen(
 else openQuickSheet();return;}
 if(C.isSheetOpen()||onSheet||document.body.classList.contains("on-start")||!session.length||idx>=session.length)return;const q=session[idx];const lines=spokenLines(q);const shown=shownMap[idx]!=null?shownMap[idx]:(C.STATE.settings.studyStyle==="review"?lines.length:0);const isDone=shown>=lines.length;if(e.key===" "&&!isDone&&!e.target.closest("button,summary")){e.preventDefault();stopTimer();shownMap[idx]=Math.min(lines.length,shown+1);renderCurrent();}else if(e.key.toLowerCase()==="a"&&!isDone){stopTimer();shownMap[idx]=lines.length;renderCurrent();}else if(e.key.toLowerCase()==="c"&&isDone){coverKeys=!coverKeys;renderCurrent();}else if(e.key.toLowerCase()==="g"&&isDone){rateCurrent("know");}else if(e.key.toLowerCase()==="d"&&isDone){rateCurrent("again");}else if(e.key==="ArrowRight"){goTo(idx+1);}else if(e.key==="ArrowLeft"){goTo(idx-1);}});renderStart();})();
 </script>
+
+<!-- HNODY-ORAL-MEMORY-V3-JS-START -->
+<script>
+(function(){
+  if (window.__HN_ORAL_MEM_V3) return;
+  window.__HN_ORAL_MEM_V3 = true;
+
+  var SUBJ = (window.HN_DATA && window.HN_DATA.subject) ? String(window.HN_DATA.subject) : document.title;
+  var CUE_KEY = "hn_oral_cues_v1::" + SUBJ;
+  var RATE_KEY = "hn_oral_tts_rate_v1";
+  var anchorsOpen = false;
+  var cueEditOpen = false;
+  var speaking = false;
+  var ttsRate = parseFloat(localStorage.getItem(RATE_KEY) || "1") || 1;
+  var lockedSet = new Set();
+  var lastCardKey = "";
+
+  function loadCues() {
+    try { return JSON.parse(localStorage.getItem(CUE_KEY) || "{}") || {}; }
+    catch (_) { return {}; }
+  }
+  function saveCue(key, val) {
+    var map = loadCues();
+    var clean = String(val || "").trim();
+    if (clean) map[key] = clean; else delete map[key];
+    try { localStorage.setItem(CUE_KEY, JSON.stringify(map)); } catch (_) {}
+  }
+  function cardKeyOf(card) {
+    var h = card.querySelector(".oral-q");
+    var txt = h ? h.textContent.trim().slice(0, 90) : (card.getAttribute("data-qcard") || "0");
+    return txt;
+  }
+  function stopSpeak() {
+    speaking = false;
+    try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+    var b = document.getElementById("hnBtnListen");
+    if (b) { b.setAttribute("aria-pressed", "false"); b.classList.remove("on"); }
+    var sp = document.getElementById("hnBtnRate");
+    if (sp) sp.style.display = "none";
+  }
+  function toggleSpeak(card) {
+    if (!("speechSynthesis" in window)) return;
+    if (speaking) { stopSpeak(); return; }
+    var say = card.querySelector(".oral-say");
+    var visibleLines = say ? Array.from(say.querySelectorAll("li:not(.wait)")).map(function(li){ return li.textContent.trim(); }).filter(Boolean) : [];
+    var qEl = card.querySelector(".oral-q");
+    var text = visibleLines.length ? visibleLines.join(". ") : (qEl ? qEl.textContent.trim() : "");
+    if (!text) return;
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = ttsRate;
+      u.onend = stopSpeak;
+      u.onerror = stopSpeak;
+      speaking = true;
+      var b = document.getElementById("hnBtnListen");
+      if (b) { b.setAttribute("aria-pressed", "true"); b.classList.add("on"); }
+      var sp = document.getElementById("hnBtnRate");
+      if (sp) sp.style.display = "";
+      window.speechSynthesis.speak(u);
+    } catch (_) { stopSpeak(); }
+  }
+  function extractAnchors(card) {
+    var out = [];
+    var seen = new Set();
+    var nodes = card.querySelectorAll(".oral-say strong, .oral-say b");
+    nodes.forEach(function(n){
+      var t = (n.textContent || "").replace(/\s+/g, " ").trim();
+      if (t.length >= 2 && t.length <= 54 && !seen.has(t.toLowerCase())) {
+        seen.add(t.toLowerCase());
+        out.push(t);
+      }
+    });
+    return out.slice(0, 10);
+  }
+  function injectHowToMemorize() {
+    var wrap = document.querySelector(".start-wrap");
+    if (!wrap || document.getElementById("hnHowToMem")) return;
+    var details = document.createElement("details");
+    details.id = "hnHowToMem";
+    details.className = "more-opts hn-how-fold";
+    details.innerHTML =
+      '<summary>How to memorize fast (45-sec oral loop)</summary>' +
+      '<div class="hn-how-grid">' +
+        '<div class="hn-how-step"><span class="hn-how-num">1</span><div><h3>Speak first (10s)</h3><p>Say your opening line aloud before tapping <strong>Show answer</strong>. Use <strong>Hint</strong> or <strong>Listen</strong> to rehearse eyes-closed.</p></div></div>' +
+        '<div class="hn-how-step"><span class="hn-how-num">2</span><div><h3>Lock the Anchors (15s)</h3><p>Tap <strong>Anchors</strong> to pull out the bold cutoffs, drugs, and criteria, and tap each chip green as you recall it.</p></div></div>' +
+        '<div class="hn-how-step"><span class="hn-how-num">3</span><div><h3>Blank-out drill (15s)</h3><p>Tap <strong>Blank-out</strong> to hide every bold keyword and fill each blank from memory (use <em>1st letter</em> if stuck).</p></div></div>' +
+        '<div class="hn-how-step"><span class="hn-how-num">4</span><div><h3>Add a cue &amp; grade (5s)</h3><p>Save a 3-word <strong>My cue</strong> mnemonic on tricky cards. Tap <strong>Again</strong> to repeat soon or <strong>Got it</strong> to bloom the topic.</p></div></div>' +
+      '</div>';
+    wrap.appendChild(details);
+  }
+  function enhanceStudyCard() {
+    var card = document.querySelector("section.oral-card");
+    if (!card) { stopSpeak(); return; }
+    if (card.querySelector("#hnMemBar")) return;
+
+    var cKey = cardKeyOf(card);
+    if (cKey !== lastCardKey) {
+      stopSpeak();
+      lastCardKey = cKey;
+      anchorsOpen = false;
+      cueEditOpen = false;
+      lockedSet = new Set();
+    }
+
+    var cues = loadCues();
+    var savedCue = cues[cKey] || "";
+    var hideBtn = document.getElementById("btnHideKeys");
+    var isBlankOn = !!(hideBtn && hideBtn.getAttribute("aria-pressed") === "true");
+    var hasVisibleAns = !!card.querySelector(".oral-say li:not(.wait)");
+    var anchors = hasVisibleAns ? extractAnchors(card) : [];
+    var hasTTS = ("speechSynthesis" in window);
+
+    var bar = document.createElement("div");
+    bar.id = "hnMemBar";
+    bar.className = "hn-mem-bar";
+
+    var blankBtn = document.createElement("button");
+    blankBtn.type = "button";
+    blankBtn.id = "hnBtnBlank";
+    blankBtn.className = "hn-mem-btn" + (isBlankOn ? " on" : "");
+    blankBtn.setAttribute("aria-pressed", String(isBlankOn));
+    blankBtn.innerHTML = '<span class="hn-ic" aria-hidden="true">🧠</span><span>' + (isBlankOn ? "Show keywords" : "Blank-out drill") + '</span>';
+    blankBtn.addEventListener("click", function(){
+      var rev = document.getElementById("btnReveal");
+      var hk = document.getElementById("btnHideKeys");
+      if (!card.querySelector(".oral-say li:not(.wait)") && rev) {
+        rev.click();
+        setTimeout(function(){
+          var hk2 = document.getElementById("btnHideKeys");
+          if (hk2 && hk2.getAttribute("aria-pressed") !== "true") hk2.click();
+        }, 25);
+      } else if (hk) {
+        hk.click();
+      }
+    });
+    bar.appendChild(blankBtn);
+
+    if (anchors.length) {
+      var ancBtn = document.createElement("button");
+      ancBtn.type = "button";
+      ancBtn.id = "hnBtnAnchors";
+      ancBtn.className = "hn-mem-btn" + (anchorsOpen ? " on" : "");
+      ancBtn.setAttribute("aria-pressed", String(anchorsOpen));
+      ancBtn.innerHTML = '<span class="hn-ic" aria-hidden="true">⚡</span><span>Anchors (' + anchors.length + ')</span>';
+      ancBtn.addEventListener("click", function(){
+        anchorsOpen = !anchorsOpen;
+        renderExtras();
+      });
+      bar.appendChild(ancBtn);
+    }
+
+    if (hasTTS) {
+      var lisBtn = document.createElement("button");
+      lisBtn.type = "button";
+      lisBtn.id = "hnBtnListen";
+      lisBtn.className = "hn-mem-btn" + (speaking ? " on" : "");
+      lisBtn.setAttribute("aria-pressed", String(speaking));
+      lisBtn.innerHTML = '<span class="hn-ic" aria-hidden="true">🔊</span><span>' + (hasVisibleAns ? "Listen answer" : "Listen Q") + '</span>';
+      lisBtn.addEventListener("click", function(){ toggleSpeak(card); });
+      bar.appendChild(lisBtn);
+
+      var rateBtn = document.createElement("button");
+      rateBtn.type = "button";
+      rateBtn.id = "hnBtnRate";
+      rateBtn.className = "hn-mem-speed";
+      rateBtn.textContent = ttsRate + "×";
+      rateBtn.title = "Toggle speaking speed";
+      rateBtn.style.display = speaking ? "" : "none";
+      rateBtn.addEventListener("click", function(){
+        ttsRate = ttsRate === 1 ? 1.25 : (ttsRate === 1.25 ? 0.85 : 1);
+        try { localStorage.setItem(RATE_KEY, String(ttsRate)); } catch (_) {}
+        rateBtn.textContent = ttsRate + "×";
+        if (speaking) { stopSpeak(); toggleSpeak(card); }
+      });
+      bar.appendChild(rateBtn);
+    }
+
+    var cueBtn = document.createElement("button");
+    cueBtn.type = "button";
+    cueBtn.id = "hnBtnCue";
+    cueBtn.className = "hn-mem-btn" + (cueEditOpen ? " on" : (savedCue ? " hn-has-cue" : ""));
+    cueBtn.setAttribute("aria-pressed", String(cueEditOpen));
+    cueBtn.innerHTML = '<span class="hn-ic" aria-hidden="true">📝</span><span>' + (savedCue ? "My cue" : "Add cue") + '</span>';
+    cueBtn.addEventListener("click", function(){
+      cueEditOpen = !cueEditOpen;
+      renderExtras();
+    });
+    bar.appendChild(cueBtn);
+
+    var mountAfter = card.querySelector(".oral-hint-wrap") || card.querySelector("figure.stem-fig") || card.querySelector(".oral-q");
+    if (mountAfter && mountAfter.parentNode) {
+      mountAfter.parentNode.insertBefore(bar, mountAfter.nextSibling);
+    }
+
+    var extras = document.createElement("div");
+    extras.id = "hnMemExtras";
+    bar.parentNode.insertBefore(extras, bar.nextSibling);
+
+    function renderExtras() {
+      extras.innerHTML = "";
+      var ab = document.getElementById("hnBtnAnchors");
+      if (ab) { ab.classList.toggle("on", anchorsOpen); ab.setAttribute("aria-pressed", String(anchorsOpen)); }
+      var cb = document.getElementById("hnBtnCue");
+      var curCue = loadCues()[cKey] || "";
+      if (cb) {
+        cb.classList.toggle("on", cueEditOpen);
+        cb.classList.toggle("hn-has-cue", !cueEditOpen && !!curCue);
+        cb.setAttribute("aria-pressed", String(cueEditOpen));
+        cb.querySelector("span:last-child").textContent = curCue ? "My cue" : "Add cue";
+      }
+
+      if (curCue && !cueEditOpen) {
+        var bnr = document.createElement("div");
+        bnr.className = "hn-cue-banner";
+        var sp = document.createElement("div");
+        sp.innerHTML = "<strong>My cue:</strong> ";
+        sp.appendChild(document.createTextNode(curCue));
+        var eb = document.createElement("button");
+        eb.type = "button";
+        eb.className = "hn-cue-edit-btn";
+        eb.textContent = "Edit";
+        eb.addEventListener("click", function(){ cueEditOpen = true; renderExtras(); });
+        bnr.appendChild(sp);
+        bnr.appendChild(eb);
+        extras.appendChild(bnr);
+      }
+
+      if (cueEditOpen) {
+        var ed = document.createElement("div");
+        ed.className = "hn-cue-editor";
+        var inp = document.createElement("input");
+        inp.type = "text";
+        inp.id = "hnCueInput";
+        inp.maxLength = 140;
+        inp.placeholder = "Your short mnemonic or memory hook (saved on this device)...";
+        inp.value = curCue;
+        var sv = document.createElement("button");
+        sv.type = "button";
+        sv.className = "save";
+        sv.textContent = "Save";
+        var cl = document.createElement("button");
+        cl.type = "button";
+        cl.textContent = curCue ? "Clear" : "Cancel";
+        function commit() {
+          saveCue(cKey, inp.value);
+          cueEditOpen = false;
+          renderExtras();
+        }
+        sv.addEventListener("click", commit);
+        inp.addEventListener("keydown", function(ev){ if (ev.key === "Enter") { ev.preventDefault(); commit(); } });
+        cl.addEventListener("click", function(){
+          if (curCue) saveCue(cKey, "");
+          cueEditOpen = false;
+          renderExtras();
+        });
+        ed.appendChild(inp);
+        ed.appendChild(sv);
+        ed.appendChild(cl);
+        extras.appendChild(ed);
+        setTimeout(function(){ inp.focus(); }, 20);
+      }
+
+      if (anchorsOpen && anchors.length) {
+        var box = document.createElement("div");
+        box.className = "hn-anchors-box";
+        var hd = document.createElement("div");
+        hd.className = "hn-anchors-head";
+        hd.innerHTML = '<span>Tap each anchor as you say it aloud</span><span>' + lockedSet.size + '/' + anchors.length + ' locked</span>';
+        var chips = document.createElement("div");
+        chips.className = "hn-anchors-chips";
+        anchors.forEach(function(txt){
+          var ch = document.createElement("button");
+          ch.type = "button";
+          ch.className = "hn-achip" + (lockedSet.has(txt) ? " locked" : "");
+          ch.textContent = txt;
+          ch.addEventListener("click", function(){
+            if (lockedSet.has(txt)) lockedSet.delete(txt); else lockedSet.add(txt);
+            renderExtras();
+          });
+          chips.appendChild(ch);
+        });
+        box.appendChild(hd);
+        box.appendChild(chips);
+        extras.appendChild(box);
+      }
+    }
+    renderExtras();
+
+    // Touch swipe left/right on mobile to move Next / Prev effortlessly
+    if (!card.dataset.hnSwipe) {
+      card.dataset.hnSwipe = "1";
+      var sx = 0, sy = 0, st = 0;
+      card.addEventListener("touchstart", function(e){
+        if (!e.touches || e.touches.length !== 1) return;
+        sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now();
+      }, { passive: true });
+      card.addEventListener("touchend", function(e){
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        if (Date.now() - st > 650) return;
+        var dx = e.changedTouches[0].clientX - sx;
+        var dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 74 && Math.abs(dx) > Math.abs(dy) * 1.65) {
+          var targetBtn = dx < 0 ? document.getElementById("botNext") : document.getElementById("botPrev");
+          if (targetBtn && !targetBtn.disabled) targetBtn.click();
+        }
+      }, { passive: true });
+    }
+
+    var flow = card.querySelector(".oral-flow-actions");
+    if (flow && !card.querySelector(".hn-swipe-tip")) {
+      var tip = document.createElement("div");
+      tip.className = "hn-swipe-tip";
+      tip.textContent = "Tip: Swipe left or right to switch cards";
+      flow.parentNode.insertBefore(tip, flow.nextSibling);
+    }
+  }
+
+  function runEnhancements() {
+    injectHowToMemorize();
+    enhanceStudyCard();
+  }
+
+  // Keyboard shortcuts: B = Blank-out, L = Listen, A = Anchors, N = My cue
+  document.addEventListener("keydown", function(e){
+    var tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = String(e.key || "").toLowerCase();
+    if (!document.querySelector("section.oral-card")) return;
+    if (k === "b") { var b = document.getElementById("hnBtnBlank"); if (b) { e.preventDefault(); b.click(); } }
+    else if (k === "l") { var l = document.getElementById("hnBtnListen"); if (l) { e.preventDefault(); l.click(); } }
+    else if (k === "a") { var a = document.getElementById("hnBtnAnchors"); if (a) { e.preventDefault(); a.click(); } }
+    else if (k === "n") { var n = document.getElementById("hnBtnCue"); if (n) { e.preventDefault(); n.click(); } }
+  });
+
+  var stage = document.getElementById("stage");
+  if (stage) {
+    new MutationObserver(function(){ runEnhancements(); }).observe(stage, { childList: true });
+  }
+  runEnhancements();
+})();
+</script>
+<!-- HNODY-ORAL-MEMORY-V3-JS-END -->
 </body>
 </html>
